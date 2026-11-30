@@ -133,6 +133,54 @@
 .au-steps.is-new li { color: var(--color-bone); }
 .au-steps.is-new li::before { color: #fff; background: var(--color-blood); box-shadow: none; }
 
+/* el botón Boost contra una campaña de verdad */
+.au-vs { border-top: 2px solid var(--color-bone); }
+.au-vs-head,
+.au-vs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.au-vs-head { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-faint); }
+.au-vs-head span:first-child { display: none; }
+.au-vs-head .is-mk { color: var(--color-blood); }
+.au-vs-row [role="rowheader"] {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.au-vs-row [role="cell"] { font-size: 14.5px; line-height: 1.45; color: var(--color-muted); }
+.au-vs-row .is-mk { color: var(--color-bone); font-weight: 600; }
+@media (min-width: 900px) {
+  .au-vs-head,
+  .au-vs-row { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; padding: 16px 0; }
+  .au-vs-head span:first-child { display: block; }
+  .au-vs-row [role="rowheader"] { grid-column: auto; }
+  .au-vs-row [role="cell"] { font-size: 15px; }
+}
+
+/* lo que hizo el dinero: barras que se estrechan del anuncio al valor reservado */
+.au-funnel { display: grid; gap: 6px; }
+.au-funnel li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: var(--w, 100%);
+  min-width: max-content;
+  padding: 12px 16px;
+  background: rgba(237, 230, 220, 0.06);
+  box-shadow: inset 3px 0 0 rgba(237, 230, 220, 0.35);
+}
+.au-funnel li b { font-family: var(--f-anton), sans-serif; font-weight: 400; font-size: clamp(22px, 2.4vw, 30px); line-height: 1; color: var(--color-bone); }
+.au-funnel li span { font-size: 13.5px; color: var(--color-muted); }
+.au-funnel li.is-end { background: rgba(225, 6, 0, 0.14); box-shadow: inset 3px 0 0 var(--color-blood); }
+.au-funnel li.is-end b { color: #fff; }
+
 /* el marcador del día 90 */
 .au-day90 { display: grid; gap: 14px; }
 .au-day90 li { display: flex; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--color-muted); }

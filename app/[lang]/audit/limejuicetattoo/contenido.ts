@@ -198,6 +198,12 @@ Want me to hold it for you?`,
     },
   ],
 
+  motor: {
+    intro:
+      "You told us your ads attract a lot of bots, and that running them feels like a waste since IG changed the ad settings. That's what happens when an ad is built to be seen or clicked. Built to start real conversations with people in Philly who want fineline and surreal work, filtered before they reach your DMs and judged by deposits, it's a different tool.",
+    precio: 800, // ~$14,400 / 18 depósitos: el precio medio que sale del caso real
+  },
+
   fases: [
     {
       d: "Days 1–15",
@@ -241,6 +247,6 @@ Want me to hold it for you?`,
     },
   ],
   anuncios:
-    "You already run ads. We don't add budget on day one: we rebuild them first (objective, audience and qualifying questions) so the money goes to people who can book, and we only scale what brings deposits.",
+    "Your ad budget is separate from the plan and goes straight to Meta. We don't add budget on day one: we rebuild your ads first (objective, audience and qualifying questions) so the money goes to people who can book, and we only scale what brings deposits.",
   cierre: "Your best pitch shouldn't live only in your DMs.",
 };

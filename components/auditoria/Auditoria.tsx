@@ -2,7 +2,8 @@ import Link from "next/link";
 import { copy, site } from "@/lib/copy";
 import { plan } from "@/lib/plan";
 import { entity } from "@/lib/legal";
-import { BENCHMARK, ESTADOS, SEMANAL, type Auditoria as Datos, type Estado, type Recibo } from "@/lib/auditoria/benchmark";
+import { BENCHMARK, BOOST_VS, ESTADOS, ROLES, SEMANAL, type Auditoria as Datos, type Estado, type Recibo } from "@/lib/auditoria/benchmark";
+import Retorno from "./Retorno";
 import AuditExpiry from "@/components/AuditExpiry";
 import CuposChip from "@/components/CuposChip";
 import CopyText from "@/components/CopyText";
@@ -18,6 +19,9 @@ import "./auditoria.css";
  *   01  con sus palabras: lo que nos dijo
  *   02  el marcador: los 7 puntos del estándar, con su estado
  *   03  los 7 puntos, uno a uno: el estándar, lo que vimos, el día 90
+ *       su trabajo («Your work is not the problem»)
+ *       el motor: por qué anuncios y no el botón Boost, lo que hizo el
+ *       dinero en un caso real y la calculadora «a tu precio»
  *   04  regalos que caducan
  *   05  lo que obtiene en 90 días: fases, el marcador del día 90, lo que ve
  *       cada semana y lo que esto ha sido para dos de nuestros artistas
@@ -62,6 +66,12 @@ export default function Auditoria({ a }: { a: Datos }) {
   const medios = BENCHMARK.filter((b) => a.puntos[b.id].estado === "medio").length;
   const faltan = BENCHMARK.length - listos - medios;
   const casos = copy.en.cases;
+  /* La campaña real de Vanessa (LVL Tattoo): mismas cifras que la portada (lib/copy.ts). */
+  const metricas = copy.en.metrics;
+  const vanessa = casos.items[0];
+  const inversion = copy.en.caseStudy.figures[0]; // ~$1,800 · Advertising investment
+  const embudo = metricas.items.slice(0, 5); // consultas → calificados → agendadas → depósitos → valor
+  const retorno = metricas.items[5]; // ≈8×
 
   return (
     <main className="relative overflow-hidden pt-[46px]">
@@ -246,6 +256,63 @@ export default function Auditoria({ a }: { a: Datos }) {
         <p className="mt-6 text-[12px] text-faint">Likes as of {a.revisada}.</p>
       </section>
 
+      {/* ── el motor: anuncios de verdad, no el botón Boost ───────── */}
+      <section className="wrap mt-20 border-t border-white/[0.06] pt-20 sm:pt-24">
+        <Tag>The engine</Tag>
+        <h2 className="flash-type max-w-[20ch] text-[clamp(32px,5vw,64px)] leading-[1.04]">
+          The artists who grow invest in ads. <span className="text-blood">Boosting a post isn&apos;t one.</span>
+        </h2>
+        <p className="mt-6 max-w-[62ch] text-[16px] leading-relaxed text-muted">{a.motor.intro}</p>
+        <p className="mt-5 max-w-[62ch] text-[16px] leading-relaxed text-bone">
+          A great profile turns people into bookings. Ads decide how many people get to see it. Without them, your calendar
+          depends on who happens to find you this week.
+        </p>
+
+        <div className="au-vs mt-12" role="table" aria-label="The Boost button compared with a MarketINK campaign">
+          <div className="au-vs-head" role="row">
+            <span role="columnheader" />
+            <span role="columnheader">The Boost button</span>
+            <span role="columnheader" className="is-mk">
+              A MarketINK campaign
+            </span>
+          </div>
+          {BOOST_VS.map((r) => (
+            <div key={r.k} className="au-vs-row" role="row">
+              <span role="rowheader">{r.k}</span>
+              <span role="cell">{r.boost}</span>
+              <span role="cell" className="is-mk">
+                {r.mk}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* lo que hizo el dinero en un caso real */}
+        <div className="mt-16 grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-faint">
+              What the money did · {vanessa.name}, {vanessa.studio} · one 60-day campaign
+            </p>
+            <ol className="au-funnel mt-6">
+              <li style={{ "--w": "100%" } as React.CSSProperties}>
+                <b>{inversion.v}</b>
+                <span>{inversion.k.toLowerCase()}</span>
+              </li>
+              {embudo.map((m, i) => (
+                <li key={m.t} style={{ "--w": `${[88, 70, 54, 40, 30][i] ?? 30}%` } as React.CSSProperties} className={i === embudo.length - 1 ? "is-end" : ""}>
+                  <b>{m.n}</b>
+                  <span>{m.t}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-[15px] leading-relaxed text-bone">
+              {inversion.v} in ads turned into {embudo[embudo.length - 1].n} in booked value: {retorno.n} what was spent.
+            </p>
+          </div>
+          <Retorno precio={a.motor.precio} depositos={18} inversion={1800} aviso={metricas.disclaimer + " This applies one real campaign to your price: it's an illustration, not a projection or a promise."} />
+        </div>
+      </section>
+
       {/* ── 04 · regalos ──────────────────────────────────────── */}
       <section className="wrap mt-20 border-t border-white/[0.06] pt-20 sm:pt-24">
         <Tag>Yours to keep</Tag>
@@ -278,6 +345,19 @@ export default function Auditoria({ a }: { a: Datos }) {
           The fixes above are the easy part. Running them every week, answering every DM the same way and following up on everyone
           who goes quiet is the part that fills a calendar. That&apos;s what you&apos;re hiring.
         </p>
+
+        {/* lo que reemplaza el plan */}
+        <div className="mt-12">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-faint">One plan, four jobs off your plate</p>
+          <ul className="mt-5 grid gap-px overflow-hidden rounded-[18px] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+            {ROLES.map((r) => (
+              <li key={r.k} className="bg-void p-7">
+                <p className="text-[18px] font-bold leading-snug text-bone">{r.k}</p>
+                <p className="mt-3 text-[14px] leading-relaxed text-muted">{r.d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <ol className="mt-12 grid gap-px overflow-hidden rounded-[18px] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-4">
           {a.fases.map((f) => (

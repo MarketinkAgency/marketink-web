@@ -77,6 +77,55 @@ export const ESTADOS: Record<Estado, string> = {
 /** Lo que el artista ve cada semana desde el primer mes (es el Booking Dashboard de la web). */
 export const SEMANAL = ["New inquiries", "Qualified projects", "Consults booked", "Deposits paid", "What each booking cost you"];
 
+/**
+ * EL MOTOR: por qué anuncios, y por qué no el botón Boost.
+ *
+ * Es la tesis de MarketINK: hoy un artista no crece solo con alcance
+ * orgánico, y el botón «Boost Post» no es publicidad, es pagarle a Instagram
+ * para que muestre un post. Cada fila describe lo que hace la herramienta,
+ * no un resultado: nada de cifras inventadas.
+ */
+export const BOOST_VS: { k: string; boost: string; mk: string }[] = [
+  {
+    k: "Where it's made",
+    boost: "Two taps on a post you already published",
+    mk: "In Ads Manager, with creatives made to start a booking conversation",
+  },
+  {
+    k: "Who sees it",
+    boost: "A broad audience Instagram picks, or a rough location and a few interests",
+    mk: "Your city and radius, people into your style, and lookalikes of the clients you already have",
+  },
+  {
+    k: "What it's built for",
+    boost: "Getting the post seen: views, profile visits, taps",
+    mk: "Conversations with people ready to book, adjusted every week",
+  },
+  {
+    k: "Bots & window shoppers",
+    boost: "Land in your DMs with everyone else",
+    mk: "Filtered by qualifying questions before they reach you",
+  },
+  {
+    k: "After the tap",
+    boost: "A DM you answer when you can",
+    mk: "Placement, size, budget and date, then a deposit and follow-up",
+  },
+  {
+    k: "How you know it worked",
+    boost: "Likes, reach, views",
+    mk: "Inquiries, consults, deposits and what each booking cost",
+  },
+];
+
+/** Lo que reemplaza el plan: cuatro personas en una mensualidad (sin precios inventados). */
+export const ROLES: { k: string; d: string }[] = [
+  { k: "A media buyer", d: "Your campaigns in Ads Manager, built for bookings and optimized every week." },
+  { k: "A profile & creative designer", d: "Bio, pins, highlights and ad creatives that make people want to book." },
+  { k: "A booking desk", d: "DM scripts, qualification, deposits and follow-up, in your voice." },
+  { k: "An analyst", d: "One dashboard from inquiry to deposit, and what each booking cost." },
+];
+
 export type Recibo = { f: string; alt: string; w: number; h: number; pie: string };
 
 export type PuntoArtista = {
@@ -115,6 +164,8 @@ export type Auditoria = {
   /** Su trabajo: para que quede claro que el problema no es el arte. */
   trabajo: { f: string; alt: string; n: string }[];
   regalos: { titulo: string; nota: string; texto: string }[];
+  /** El motor: por qué anuncios en su caso (con lo que nos dijo) y el precio inicial de la calculadora. */
+  motor: { intro: string; precio: number };
   /** Los 90 días, en cuatro fases (mismas fases que la web: 1–15, 15–30, 30–60, 60–90). */
   fases: { d: string; t: string; items: string[] }[];
   /** Qué pasa con los anuncios en su caso. */

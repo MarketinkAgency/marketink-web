@@ -25,7 +25,7 @@ export const kunu: Auditoria = {
   h1: "Five open dates.",
   h1Em: "Three likes.",
   intro:
-    "On November 25 you posted your January availability: five sessions, one to six hours each. 2,019 people follow you, and the post got three likes and no comments. It's not that nobody wants your work (your Nanami piece got 44 likes, your shop announcement 53). It's that a list of dates asks a stranger to do all the work. So we didn't look for ways to get you more attention. We looked at what happens after someone already loves what you do.",
+    "On November 25 you posted your January availability: five sessions, one to six hours each. 2,019 people follow you, and the post got three likes and no comments. It's not that nobody wants your work (your Nanami piece got 44 likes, your shop announcement 53). It's that a list of dates asks a stranger to do all the work. So before we talk about getting your work in front of more people, we looked at what happens after someone already loves it.",
   stats: [
     { v: "2,019", k: "followers" },
     { v: "5", k: "open January dates" },
@@ -40,7 +40,7 @@ export const kunu: Auditoria = {
     { ctx: "Your post, September 30", q: "I'm tired of likes, views, content creation— none of that lasts." },
   ],
   dijoNota:
-    "From your conversation with Nick and your own post. You also told us most of your bookings come from Facebook and your socials. Nothing below asks you to post more or to pay for ads.",
+    "From your conversation with Nick and your own post. You also told us most of your bookings come from Facebook and your socials. Nothing below asks you to post more.",
 
   puntos: {
     bio: {
@@ -203,6 +203,12 @@ I've got openings on [dates]. Want me to hold one for you?`,
     },
   ],
 
+  motor: {
+    intro:
+      "You told us you're not a fan of paying for ads to get more people to look at your stuff. You're right about the looking: that's what the Boost button sells, and it's money gone. A real campaign is something else. It puts your anime and semi-realism in front of people around Columbus and Phenix City who want to get tattooed now, sends them to your booking page, and is judged by one number: deposits.",
+    precio: 800, // ~$14,400 / 18 depósitos: el precio medio que sale del caso real
+  },
+
   fases: [
     {
       d: "Days 1–15",
@@ -210,7 +216,7 @@ I've got openings on [dates]. Want me to hold one for you?`,
       items: [
         "New bio, pins and highlights: Availability, How to book, Policies, Flash, Gift Certificates",
         "One booking page: your dates, deposit and flash in one link",
-        "Gift certificates sold online, in time for December",
+        "Ad creatives from your best pieces: anime, semi-realism, flash",
         "DM scripts in your voice, approved by you",
       ],
     },
@@ -218,9 +224,9 @@ I've got openings on [dates]. Want me to hold one for you?`,
       d: "Days 15–30",
       t: "Launch",
       items: [
+        "Campaigns live in Ads Manager, not boosted posts: Columbus and Phenix City, your style, built for messages",
         "The link in your bio, on Facebook and on every story",
-        "Every flash design priced and claimable",
-        "Your January dates offered to the people who already follow you",
+        "Gift certificates sold online, in time for December",
         "Weekly dashboard live",
       ],
     },
@@ -228,24 +234,24 @@ I've got openings on [dates]. Want me to hold one for you?`,
       d: "Days 30–60",
       t: "Optimization",
       items: [
-        "Your Jan 29 birthday flash sale run as a real drop",
+        "Bring down what each real inquiry costs",
+        "Your Jan 29 birthday flash sale pushed to the right people",
         "Follow-up on every conversation that went quiet",
         "Reviews collected after every session",
-        "Learn which designs and posts bring deposits",
       ],
     },
     {
       d: "Days 60–90",
       t: "Predictability",
       items: [
+        "Scale only what brings deposits",
         "Your calendar opened month by month, with a waitlist",
         "Flash drops on a schedule people can expect",
         "A clear read of what each booking costs you",
-        "Decide together whether ads make sense, only if you want them",
       ],
     },
   ],
   anuncios:
-    "No ad spend in this plan. Everything above works with the people who already follow you and your Facebook. Ads stay optional: we'd only bring them up once the door is converting, and only if you want them.",
+    "Your ad budget is separate from the plan and goes straight to Meta. We start small, show you what each booking costs, and only scale what brings deposits.",
   cierre: "Your calendar shouldn't depend on who DMs first.",
 };
