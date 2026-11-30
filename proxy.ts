@@ -30,8 +30,6 @@ function pickLocale(request: NextRequest): Locale {
  * falta publicar nada el día que vencen; los archivos se borran después.
  */
 const EXPIRAN: { prefijos: string[]; hasta: string }[] = [
-  /* Sesión de cierre de Andy: se apaga el lunes 30-11-2026, 00:00 de Bogotá. */
-  { prefijos: ["/es/presentaciones/andy-instagram", "/recursos/andy/"], hasta: "2026-11-30T00:00:00-05:00" },
   /* Auditoría de Kalm: caduca entera el 1-12-2026 a las 23:59 de Chicago. */
   { prefijos: ["/en/audit/kalm-tattoos", "/audit/kalm/"], hasta: "2026-12-01T23:59:00-06:00" },
 ];
