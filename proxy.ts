@@ -30,8 +30,8 @@ function pickLocale(request: NextRequest): Locale {
  * falta publicar nada el día que vencen; los archivos se borran después.
  */
 const EXPIRAN: { prefijos: string[]; hasta: string }[] = [
-  /* Auditoría de Kalm: caduca entera el 1-12-2026 a las 23:59 de Chicago. */
-  { prefijos: ["/en/audit/kalm-tattoos", "/audit/kalm/"], hasta: "2026-12-01T23:59:00-06:00" },
+  /* Auditoría de Kunu (Goldie): caduca entera el 7-12-2026 a las 23:59 de Phenix City (va por la hora de Columbus, Eastern). */
+  { prefijos: ["/en/audit/kunu-tattoos", "/audit/kunu/"], hasta: "2026-12-07T23:59:00-05:00" },
 ];
 
 function caducada(pathname: string) {

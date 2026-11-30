@@ -334,7 +334,9 @@ export const auditUi = {
  * Auditorías activas en formato v2. Vacío desde el 24-11-2026: las siete
  * antiguas (Wilford, Tibabuzo, Xime, Nathy, Andy, Josh, Juan Melo) estaban
  * caducadas y se borraron. Su contenido queda en el historial de git.
- * Las auditorías nuevas usan el formato v3 (ver app/[lang]/audit/kalm-tattoos).
+ * Las auditorías nuevas usan el formato v3: una página propia por artista
+ * (hoy app/[lang]/audit/kunu-tattoos; la primera fue Kalm, borrada el
+ * 30-11-2026 y en el historial de git) que caduca sola desde proxy.ts.
  */
 export const AUDITS: Record<string, Audit> = {};
 
