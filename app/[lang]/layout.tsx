@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { Montserrat, Anton } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { copy, isLang, LOCALES } from "@/lib/copy";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
-/** Montserrat en todas sus disposiciones. La fuente de la marca. */
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+/* LAS FUENTES VIVEN EN EL REPO (app/fonts), NO SE DESCARGAN AL COMPILAR.
+   Con next/font/google el build bajaba las fuentes de Google cada vez, y
+   el 30-11-2026 Google respondió con enlaces «fonts.gstatic.com/l/font?kit=…»
+   que Turbopack no sabe leer: el build de deploy.ps1 falló sin haber tocado
+   nada. Son los mismos archivos que servía Google (subconjunto latino,
+   que cubre todo el español y el inglés), con licencia OFL. */
+
+/** Montserrat variable (100–900). La fuente de la marca. */
+const montserrat = localFont({
+  src: "../fonts/montserrat-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-montserrat",
   display: "swap",
 });
@@ -17,7 +25,7 @@ const montserrat = Montserrat({
    cartel. Se eligió sobre Archivo Black porque el español ocupa más
    y con una fuente ancha el titular empuja los botones fuera de la
    primera pantalla. */
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--f-anton", display: "swap" });
+const anton = localFont({ src: "../fonts/anton-latin.woff2", weight: "400", variable: "--f-anton", display: "swap" });
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
