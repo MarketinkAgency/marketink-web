@@ -136,7 +136,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             { href: `/${lang}/webs`, label: t.nav.webs },
             { href: `/${lang}/inky`, label: t.nav.inky },
             { href: `/${lang}/blog`, label: t.nav.blog },
-            { href: "#book", label: t.book.eyebrow },
+            /* «Agenda ahora» ya no va aquí: el botón rojo de la barra lleva al mismo #book */
             { href: "#faq", label: t.nav.faq },
           ]}
         />
@@ -179,7 +179,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   </a>
                   <a
                     href="#results"
-                    className="self-center text-[14px] font-semibold text-bone underline decoration-blood decoration-2 underline-offset-[7px] transition hover:text-white sm:self-auto"
+                    className="inline-block self-center py-3 text-[14px] font-semibold text-bone underline decoration-blood decoration-2 underline-offset-[7px] transition hover:text-white sm:self-auto"
                   >
                     {t.hero.cta2} →
                   </a>
@@ -246,7 +246,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-20">
                   {/* izquierda: la historia */}
                   <div>
-                    <p className="reveal mb-6 flex items-center gap-3 flash-sub text-[10.5px] tracking-[0.22em] text-muted">
+                    <p className="reveal mb-6 flex items-center gap-3 flash-sub text-[11px] tracking-[0.22em] text-muted">
                       <span className="text-bone">{String(i + 1).padStart(2, "0")}</span>
                       {c.studio} · {c.city}
                     </p>
@@ -260,7 +260,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         <span className="flash-type text-[clamp(1.1rem,2.4vw,1.9rem)] text-bone">{c.unit}</span>
                       </p>
                       <p className="mt-2.5 max-w-[34ch] text-[15px] leading-snug text-muted">{c.tail}</p>
-                      <p className="mt-5 flash-sub text-[10.5px] tracking-[0.2em] text-faint">
+                      <p className="mt-5 flash-sub text-[11px] tracking-[0.2em] text-faint">
                         {t.cases.inLabel} {c.span}
                       </p>
                     </div>
@@ -273,7 +273,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
                     {/* qué se instaló */}
                     <div className="reveal mt-9">
-                      <p className="mb-4 flash-sub text-[10px] tracking-[0.2em] text-faint">{t.cases.movesLabel}</p>
+                      <p className="mb-4 flash-sub text-[11px] tracking-[0.2em] text-faint">{t.cases.movesLabel}</p>
                       <ul className="flex flex-wrap gap-2.5">
                         {c.moves.map((m) => (
                           <li key={m} className="border border-white/[0.12] px-3.5 py-2 text-[12.5px] text-muted">
@@ -537,7 +537,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void via-void/92 to-transparent px-6 pb-7 pt-24 sm:px-8">
                     <p className="flash-type text-[clamp(2.2rem,4.4vw,4.2rem)] leading-none">{p.name}</p>
                     <p className="mt-2.5 text-[14.5px] text-muted">{p.role}</p>
-                    <p className="mt-3 flash-sub text-[10.5px] tracking-[0.18em] text-bone">{p.cred}</p>
+                    <p className="mt-3 flash-sub text-[11px] tracking-[0.18em] text-bone">{p.cred}</p>
                   </figcaption>
                 </figure>
               ))}
@@ -577,7 +577,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <section className="py-14 sm:py-20">
           <div className="reveal wrap flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="mb-4 flash-sub text-[10.5px] tracking-[0.2em] text-muted">{t.websTeaser.tag}</p>
+              <p className="mb-4 flash-sub text-[11px] tracking-[0.2em] text-muted">{t.websTeaser.tag}</p>
               <h2 className="max-w-[24ch] flash-type text-[clamp(1.8rem,4vw,3.4rem)]">{t.websTeaser.title}</h2>
               <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-muted">{t.websTeaser.body}</p>
             </div>
@@ -598,7 +598,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="wrap">
             <div className="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="mb-4 flash-sub text-[10.5px] tracking-[0.2em] text-muted">{blogUi[lang].homeTeaserTag}</p>
+                <p className="mb-4 flash-sub text-[11px] tracking-[0.2em] text-muted">{blogUi[lang].homeTeaserTag}</p>
                 <h2 className="max-w-[22ch] flash-type text-[clamp(1.8rem,4vw,3.4rem)]">{blogUi[lang].homeTeaserTitle}</h2>
               </div>
               <Link href={`/${lang}/blog`} className="flash-sub text-[12px] tracking-[0.16em] text-muted transition hover:text-bone">
@@ -661,7 +661,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <Tag n="10">{t.audit.tag}</Tag>
 
               {/* la oferta tiene nombre propio, no es «una llamada» */}
-              <p className="reveal mb-4 inline-block border border-blood/60 px-3.5 py-2 flash-sub text-[10.5px] tracking-[0.2em] text-bone">
+              <p className="reveal mb-4 inline-block border border-blood/60 px-3.5 py-2 flash-sub text-[11px] tracking-[0.2em] text-bone">
                 {t.audit.name}
               </p>
               <Split as="h2" text={t.audit.title} className={H2} />
@@ -683,7 +683,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
               {/* qué te llevas: la lista es la oferta */}
               <div className="reveal mt-12 border-t border-white/[0.1] pt-9">
-                <p className="mb-7 flash-sub text-[10.5px] tracking-[0.2em] text-faint">{t.audit.getTitle}</p>
+                <p className="mb-7 flash-sub text-[11px] tracking-[0.2em] text-faint">{t.audit.getTitle}</p>
                 <ol className="grid gap-x-10 gap-y-5 sm:grid-cols-2 xl:grid-cols-1">
                   {t.audit.get.map((g, i) => (
                     <li key={g} className="flex gap-4">
@@ -726,17 +726,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
 
             <div>
-              <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{t.footer.write}</p>
-              <a href={`mailto:${entity.email}`} className="block text-[14px] text-muted transition hover:text-bone">
+              <p className="mb-3 flash-sub text-[11px] tracking-[0.16em] text-faint">{t.footer.write}</p>
+              <a href={`mailto:${entity.email}`} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 {entity.email}
               </a>
-              <a href={site.whatsapp} className="mt-2 block text-[14px] text-muted transition hover:text-bone">
+              <a href={site.whatsapp} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 WhatsApp
               </a>
             </div>
 
             <div>
-              <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{t.footer.where}</p>
+              <p className="mb-3 flash-sub text-[11px] tracking-[0.16em] text-faint">{t.footer.where}</p>
               <address className="not-italic text-[14px] leading-relaxed text-muted">
                 {entity.legal}
                 <br />
@@ -749,19 +749,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
 
             <div>
-              <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{t.footer.follow}</p>
-              <a href={site.instagram} className="block text-[14px] text-muted transition hover:text-bone">
+              <p className="mb-3 flash-sub text-[11px] tracking-[0.16em] text-faint">{t.footer.follow}</p>
+              <a href={site.instagram} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 Instagram
               </a>
             </div>
           </div>
           <div className="wrap mt-12">
             <div className="border-t border-white/[0.06] pt-8">
-              <p className="mb-4 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{t.footer.legal}</p>
+              <p className="mb-4 flash-sub text-[11px] tracking-[0.16em] text-faint">{t.footer.legal}</p>
               <ul className="flex flex-wrap gap-x-7 gap-y-3">
                 {legalNav[lang].map((n) => (
                   <li key={n.slug}>
-                    <Link href={`/${lang}/legal/${n.slug}`} className="text-[13.5px] text-muted transition hover:text-bone">
+                    <Link href={`/${lang}/legal/${n.slug}`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                       {n.label}
                     </Link>
                   </li>

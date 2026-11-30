@@ -586,6 +586,39 @@ body {
     rgba(9, 9, 11, 0.99);
 }
 .low-power .nav-pill { background: rgba(11, 11, 13, 1); }
+
+/* Enlaces de la barra: nunca se parten, y al pasar el ratón (o con el
+   teclado) se encienden en blanco con una raya roja debajo, para que se
+   vea qué se está a punto de pulsar. */
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 13.5px;
+  white-space: nowrap;
+  color: var(--color-muted);
+  transition: color 0.3s var(--ease);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-blood);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.nav-link:hover,
+.nav-link:focus-visible { color: var(--color-bone); }
+.nav-link:hover::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+.nav-link:focus-visible { outline: none; }
+
+/* Con el menú móvil abierto, el aviso de cookies se aparta: antes tapaba
+   las últimas opciones y el botón de la hoja. Vuelve al cerrarlo. */
+body:has(#menu-movil:not([hidden])) .consent { display: none; }
 /* En escritorio la barra es estrecha y el cristal luce; en móvil ocupa
    todo el ancho por encima de titulares gigantes, así que ahí es opaca. */
 @media (min-width: 1024px) {

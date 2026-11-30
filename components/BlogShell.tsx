@@ -76,10 +76,10 @@ export default function BlogShell({ lang, children }: { lang: Lang; children: Re
             </div>
             <div>
               <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{c.footer.write}</p>
-              <a href={`mailto:${entity.email}`} className="block text-[14px] text-muted transition hover:text-bone">
+              <a href={`mailto:${entity.email}`} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 {entity.email}
               </a>
-              <a href={site.whatsapp} className="mt-2 block text-[14px] text-muted transition hover:text-bone">
+              <a href={site.whatsapp} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 WhatsApp
               </a>
             </div>
@@ -97,7 +97,7 @@ export default function BlogShell({ lang, children }: { lang: Lang; children: Re
             </div>
             <div>
               <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{c.footer.follow}</p>
-              <a href={site.instagram} className="block text-[14px] text-muted transition hover:text-bone">
+              <a href={site.instagram} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 Instagram
               </a>
             </div>
@@ -105,23 +105,23 @@ export default function BlogShell({ lang, children }: { lang: Lang; children: Re
           <div className="wrap mt-12 border-t border-white/[0.06] pt-8">
             <ul className="flex flex-wrap gap-x-7 gap-y-3">
               <li>
-                <Link href={home} className="text-[13.5px] text-muted transition hover:text-bone">
+                <Link href={home} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                   {lang === "es" ? "Inicio" : "Home"}
                 </Link>
               </li>
               <li>
-                <Link href={`/${lang}/blog`} className="text-[13.5px] text-muted transition hover:text-bone">
+                <Link href={`/${lang}/blog`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                   {blogUi[lang].title}
                 </Link>
               </li>
               <li>
-                <Link href={`/${lang}/webs`} className="text-[13.5px] text-muted transition hover:text-bone">
+                <Link href={`/${lang}/webs`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                   {c.nav.webs}
                 </Link>
               </li>
               {legalNav[lang].map((n) => (
                 <li key={n.slug}>
-                  <Link href={`/${lang}/legal/${n.slug}`} className="text-[13.5px] text-muted transition hover:text-bone">
+                  <Link href={`/${lang}/legal/${n.slug}`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                     {n.label}
                   </Link>
                 </li>

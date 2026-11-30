@@ -58,14 +58,17 @@ export default function Nav({
   return (
     <>
       <div className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-        <nav className="glass nav-pill flex w-full max-w-[980px] items-center justify-between gap-4 rounded-none py-2.5 pl-5 pr-2.5 lg:w-auto lg:justify-start lg:gap-7 lg:pl-6">
-          <Link href={`/${lang}`} aria-label="MarketINK" onClick={() => setOpen(false)}>
+        {/* Sin tope de ancho en escritorio: con max-w-[980px] el menú en
+            español no cabía y partía «El sistema», «90 días» y el botón
+            en dos líneas. Los textos tampoco se pueden partir (nowrap). */}
+        <nav className="glass nav-pill flex w-full max-w-[980px] items-center justify-between gap-4 rounded-none py-2.5 pl-5 pr-2.5 lg:w-auto lg:max-w-none lg:justify-start lg:gap-7 lg:pl-6">
+          <Link href={`/${lang}`} aria-label="MarketINK" onClick={() => setOpen(false)} className="shrink-0">
             <Wordmark className="text-[16px]" />
           </Link>
 
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             {items.map((i) => (
-              <a key={i.href} href={i.href} className="text-[13.5px] text-muted transition-colors duration-300 hover:text-bone">
+              <a key={i.href} href={i.href} className="nav-link">
                 {i.label}
               </a>
             ))}
@@ -74,7 +77,7 @@ export default function Nav({
           <div className="flex items-center gap-2">
             <Link
               href={`/${other}`}
-              className="rounded-full px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted ring-1 ring-white/15 transition hover:text-bone hover:ring-white/35"
+              className="grid h-11 min-w-11 place-items-center rounded-full px-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted ring-1 ring-white/15 transition hover:text-bone hover:ring-white/35 lg:h-auto lg:min-w-0 lg:py-1.5"
             >
               {other}
             </Link>
@@ -88,7 +91,7 @@ export default function Nav({
               <a
                 href={ctaHref}
                 onClick={() => setOpen(false)}
-                className="btn !px-5 !py-2.5 !text-[12.5px]"
+                className="btn whitespace-nowrap !px-5 !py-2.5 !text-[12.5px]"
               >
                 {cta}
               </a>
@@ -101,7 +104,7 @@ export default function Nav({
               aria-expanded={open}
               aria-controls="menu-movil"
               aria-label={open ? (lang === "es" ? "Cerrar menú" : "Close menu") : lang === "es" ? "Abrir menú" : "Open menu"}
-              className="burger relative grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-white/15 transition hover:ring-white/35 lg:hidden"
+              className="burger relative grid size-11 shrink-0 place-items-center rounded-full ring-1 ring-white/15 transition hover:ring-white/35 lg:hidden"
             >
               <span className={`burger-l ${open ? "a" : ""}`} />
               <span className={`burger-l ${open ? "b" : ""}`} />

@@ -59,7 +59,8 @@ export default function StickyCta({
   return (
     <div ref={bar} className="sticky-cta">
       {line && (
-        <p className="mb-2 flex items-center justify-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-blood">
+        /* el texto en hueso y solo el punto en rojo: rojo sobre negro da 4,05:1 y a 11 px no pasa AA */
+        <p className="mb-2 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-bone">
           <i className="dot-live size-1.5 rounded-full bg-blood" aria-hidden />
           {line}
         </p>

@@ -342,7 +342,7 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
             <div className="mt-14 border-t border-white/[0.1]">
               {t.faq.items.map((f) => (
                 <details key={f.q} className="reveal group border-b border-white/[0.1] py-7">
-                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6">
+                  <summary className="-my-2.5 flex cursor-pointer list-none items-baseline justify-between gap-6 py-2.5">
                     <span className="max-w-[52ch] text-[16.5px] font-bold leading-snug text-bone">{f.q}</span>
                     <span aria-hidden className="mt-1 shrink-0 text-[18px] leading-none text-blood transition-transform duration-300 group-open:rotate-45">
                       +
@@ -383,10 +383,10 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
             </div>
             <div>
               <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{c.footer.write}</p>
-              <a href={`mailto:${entity.email}`} className="block text-[14px] text-muted transition hover:text-bone">
+              <a href={`mailto:${entity.email}`} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 {entity.email}
               </a>
-              <a href={site.whatsapp} className="mt-2 block text-[14px] text-muted transition hover:text-bone">
+              <a href={site.whatsapp} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 WhatsApp
               </a>
             </div>
@@ -404,7 +404,7 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
             </div>
             <div>
               <p className="mb-3 flash-sub text-[10.5px] tracking-[0.16em] text-faint">{c.footer.follow}</p>
-              <a href={site.instagram} className="block text-[14px] text-muted transition hover:text-bone">
+              <a href={site.instagram} className="block py-2.5 text-[14px] text-muted transition hover:text-bone">
                 Instagram
               </a>
             </div>
@@ -413,18 +413,18 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
             <div className="border-t border-white/[0.06] pt-8">
               <ul className="flex flex-wrap gap-x-7 gap-y-3">
                 <li>
-                  <Link href={`/${lang}`} className="text-[13.5px] text-muted transition hover:text-bone">
+                  <Link href={`/${lang}`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                     {t.footerHome}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${lang}/webs`} className="text-[13.5px] text-muted transition hover:text-bone">
+                  <Link href={`/${lang}/webs`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                     {c.nav.webs}
                   </Link>
                 </li>
                 {legalNav[lang].map((n) => (
                   <li key={n.slug}>
-                    <Link href={`/${lang}/legal/${n.slug}`} className="text-[13.5px] text-muted transition hover:text-bone">
+                    <Link href={`/${lang}/legal/${n.slug}`} className="inline-block py-2 text-[13.5px] text-muted transition hover:text-bone">
                       {n.label}
                     </Link>
                   </li>
