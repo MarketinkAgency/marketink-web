@@ -1,0 +1,123 @@
+/**
+ * EL ESTÁNDAR DE LAS AUDITORÍAS (formato v3, desde el 30-11-2026)
+ *
+ * Toda auditoría revisa los mismos siete puntos, en el mismo orden y con las
+ * mismas palabras. Es lo que tienen en común los perfiles de tatuadores que
+ * llenan agenda (empezando por los de nuestros propios artistas) y es lo que
+ * MarketINK instala. Así dos auditorías nunca se contradicen y el artista ve
+ * una vara de medir, no una opinión sobre su perfil.
+ *
+ * Por cada punto, la auditoría de cada artista trae:
+ *   · el estado (falta / a medias / listo),
+ *   · un titular propio y lo que vimos, con recibos (capturas con fecha),
+ *   · cómo queda ese punto el día 90 con nosotros.
+ *
+ * Reglas (las de siempre):
+ *   · Todo lo que se afirma se ve desde fuera, con fecha.
+ *   · Lo que el artista nos dijo se cita como suyo («In your words»).
+ *   · Cero cifras de resultados prometidos. Los resultados que se muestran son
+ *     los de nuestros casos reales (lib/copy.ts), con su aviso.
+ *   · Sus precios, depósitos y políticas no se inventan: van entre corchetes.
+ */
+
+export type PuntoId = "bio" | "puerta" | "precio" | "destacadas" | "portafolio" | "prueba" | "dm";
+export type Estado = "falta" | "medio" | "listo";
+
+export const BENCHMARK: { id: PuntoId; n: string; k: string; std: string }[] = [
+  {
+    id: "bio",
+    n: "01",
+    k: "The 5-second bio",
+    std: "What you tattoo, where, whether your books are open, and one thing to tap. A stranger knows in five seconds if you're their artist.",
+  },
+  {
+    id: "puerta",
+    n: "02",
+    k: "One door to book",
+    std: "One link, everywhere (bio, stories, captions, Facebook), that takes someone from “I want that” to a booking request with dates and a deposit. Not only “DM me”.",
+  },
+  {
+    id: "precio",
+    n: "03",
+    k: "Price & deposit up front",
+    std: "A starting price or how your pricing works, the deposit and your policies, answered before the DM. The people who write are people who can book.",
+  },
+  {
+    id: "destacadas",
+    n: "04",
+    k: "Highlights that answer",
+    std: "How to book, Availability, Policies, Healed, Reviews. The first circles a new person taps answer their questions, in that order.",
+  },
+  {
+    id: "portafolio",
+    n: "05",
+    k: "A portfolio that sells one thing",
+    std: "Your pinned posts and first rows make it obvious what to book you for: your best sellers on top, one consistent look.",
+  },
+  {
+    id: "prueba",
+    n: "06",
+    k: "Proof",
+    std: "Healed work, reviews and real client reactions, kept fresh. People trust a stranger with their skin when other people vouch for that artist.",
+  },
+  {
+    id: "dm",
+    n: "07",
+    k: "The DM desk",
+    std: "Fast replies, the same qualifying questions every time (placement, size, reference, budget, date), a deposit request, and follow-up for everyone who goes quiet.",
+  },
+];
+
+export const ESTADOS: Record<Estado, string> = {
+  falta: "Missing",
+  medio: "Half there",
+  listo: "In place",
+};
+
+/** Lo que el artista ve cada semana desde el primer mes (es el Booking Dashboard de la web). */
+export const SEMANAL = ["New inquiries", "Qualified projects", "Consults booked", "Deposits paid", "What each booking cost you"];
+
+export type Recibo = { f: string; alt: string; w: number; h: number; pie: string };
+
+export type PuntoArtista = {
+  estado: Estado;
+  /** Titular propio del artista para este punto. */
+  titular: string;
+  /** Lo que vimos, en párrafos. Todo comprobable desde fuera. */
+  vimos: string[];
+  recibos?: Recibo[];
+  /** Hoy vs. con una puerta: los pasos que hace un desconocido para reservar. */
+  pasos?: { hoy: string[]; nuevo: string[] };
+  /** Cómo queda este punto el día 90 con nosotros. */
+  dia90: string;
+};
+
+export type Auditoria = {
+  handle: string;
+  nombre: string;
+  /** Fecha de la revisión, ya escrita para mostrar. */
+  revisada: string;
+  /** Caducidad (ISO con zona). También va en EXPIRAN de proxy.ts. */
+  expira: string;
+  /** Zona horaria del artista, para escribir la fecha de caducidad. */
+  tz: string;
+  /** Carpeta de las imágenes en public/. */
+  base: string;
+  lead: string;
+  h1: string;
+  h1Em: string;
+  intro: string;
+  stats: { v: string; k: string }[];
+  /** Lo que nos dijo, con sus palabras exactas (q) y de qué hablaba (ctx). */
+  dijo: { ctx: string; q: string }[];
+  dijoNota: string;
+  puntos: Record<PuntoId, PuntoArtista>;
+  /** Su trabajo: para que quede claro que el problema no es el arte. */
+  trabajo: { f: string; alt: string; n: string }[];
+  regalos: { titulo: string; nota: string; texto: string }[];
+  /** Los 90 días, en cuatro fases (mismas fases que la web: 1–15, 15–30, 30–60, 60–90). */
+  fases: { d: string; t: string; items: string[] }[];
+  /** Qué pasa con los anuncios en su caso. */
+  anuncios: string;
+  cierre: string;
+};

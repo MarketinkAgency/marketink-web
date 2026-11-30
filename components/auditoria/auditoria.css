@@ -1,0 +1,152 @@
+/* Plantilla de auditoría v3 — solo lo que no sale de Tailwind. */
+
+/* recibos: capturas de su perfil, la prueba de cada afirmación */
+.au-shot,
+.au-ref {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #141416;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.au-tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #141416;
+}
+
+/* lo que nos dijo */
+.au-quote {
+  border-left: 2px solid var(--color-blood);
+  padding: 6px 0 6px 20px;
+}
+.au-quote p {
+  font-size: clamp(17px, 1.9vw, 21px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-bone);
+}
+
+/* estado de cada punto */
+.au-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.au-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* «falta» en blanco sobre rojo (4,97:1); «a medias» en hueso con raya; «listo» en hueso */
+.au-chip.is-falta { color: #fff; background: var(--color-blood); }
+.au-chip.is-medio { color: var(--color-bone); box-shadow: inset 0 0 0 1px rgba(237, 230, 220, 0.45); }
+.au-chip.is-listo { color: var(--color-void); background: var(--color-bone); }
+
+/* el marcador */
+.au-score { border-top: 2px solid var(--color-bone); }
+.au-score a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s var(--ease);
+}
+.au-score a:hover { background: rgba(255, 255, 255, 0.03); }
+.au-score-n { grid-row: span 2; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--color-faint); }
+.au-score-k { font-size: 15px; font-weight: 700; color: var(--color-bone); }
+.au-score-t { grid-column: 2; font-size: 14px; line-height: 1.4; color: var(--color-muted); }
+.au-score .au-chip { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+@media (min-width: 900px) {
+  /* columna de estado fija: si no, cada fila mide distinto y los titulares no quedan alineados */
+  .au-score a { grid-template-columns: 44px minmax(0, 0.8fr) minmax(0, 1.4fr) 136px; }
+  .au-score-n { grid-row: auto; }
+  .au-score-t { grid-column: 3; }
+  .au-score .au-chip { grid-column: 4; grid-row: auto; }
+}
+
+/* el estándar, encima de cada punto */
+.au-std {
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.au-std b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* el día 90 de cada punto */
+.au-90 {
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: inset 0 0 0 1px rgba(225, 6, 0, 0.45);
+  background: rgba(225, 6, 0, 0.04);
+}
+
+/* hoy vs. con una puerta */
+.au-steps { counter-reset: paso; display: grid; gap: 10px; }
+.au-steps li {
+  counter-increment: paso;
+  display: flex;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+.au-steps li::before {
+  content: counter(paso);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-faint);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.au-steps.is-new li { color: var(--color-bone); }
+.au-steps.is-new li::before { color: #fff; background: var(--color-blood); box-shadow: none; }
+
+/* el marcador del día 90 */
+.au-day90 { display: grid; gap: 14px; }
+.au-day90 li { display: flex; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--color-muted); }
+.au-day90 b { color: var(--color-bone); font-weight: 700; }
+.au-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--color-blood);
+}

@@ -32,6 +32,8 @@ function pickLocale(request: NextRequest): Locale {
 const EXPIRAN: { prefijos: string[]; hasta: string }[] = [
   /* Auditoría de Kunu (Goldie): caduca entera el 7-12-2026 a las 23:59 de Phenix City (va por la hora de Columbus, Eastern). */
   { prefijos: ["/en/audit/kunu-tattoos", "/audit/kunu/"], hasta: "2026-12-07T23:59:00-05:00" },
+  /* Auditoría de Tash (@limejuicetattoo): caduca entera el 7-12-2026 a las 23:59 de Filadelfia. */
+  { prefijos: ["/en/audit/limejuicetattoo", "/audit/limejuice/"], hasta: "2026-12-07T23:59:00-05:00" },
 ];
 
 function caducada(pathname: string) {

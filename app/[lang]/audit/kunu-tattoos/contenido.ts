@@ -1,95 +1,159 @@
-/**
- * AUDITORÍA DE @kunu_tattoos — CONTENIDO
- *
- * Segunda auditoría con el formato nuevo (la primera fue Kalm, 24-11-2026).
- * Revisada el 30-11-2026 con la cuenta de MarketINK: perfil, 38 publicaciones
- * con fecha, las 7 historias activas, las destacadas AVAILABILITY, POLICIES,
- * ANNOUNCEMENTS y OG Flash, los enlaces de la bio, su portafolio de
- * TattooCloud y la cuenta de flash @kunu_designz.
- *
- * Reglas:
- *  · Todo lo que se afirma se ve desde fuera, con fecha. Los «me gusta» son
- *    los del 30-11-2026.
- *  · Lo que dijo en la conversación con Nick (reservas por Facebook, los
- *    drops de flash no traen reservas, no le gustan los anuncios) se cita
- *    como «you told us».
- *  · Cero cifras de resultados prometidos. Los únicos números son suyos.
- *  · Sus precios, depósitos y políticas no se inventan: van entre corchetes
- *    para que los llene ella.
- *  · noindex, fuera del sitemap. Caduca sola (proxy.ts) el 7-12-2026.
- *
- * Las imágenes son recortes de capturas de su perfil, en public/audit/kunu/.
- */
+import type { Auditoria } from "@/lib/auditoria/benchmark";
 
-export const kunu = {
+/**
+ * AUDITORÍA DE @kunu_tattoos (Goldie) — formato v3 con el estándar de 7 puntos
+ *
+ * Revisada el 30-11-2026 con la cuenta de MarketINK: perfil, 38 publicaciones
+ * con fecha (sacada del código de cada post), las 7 historias activas, las
+ * destacadas AVAILABILITY, POLICIES, ANNOUNCEMENTS y OG Flash, los enlaces de
+ * la bio, su TattooCloud y la cuenta de flash @kunu_designz. Likes del 30-11.
+ *
+ * Lo que dijo en la conversación con Nick va en «dijo»: solo las frases
+ * textuales que Nick anotó. El resto (que reserva sobre todo por Facebook)
+ * va en la nota, sin comillas.
+ */
+export const kunu: Auditoria = {
   handle: "@kunu_tattoos",
-  name: "Goldie",
-  profile: "https://www.instagram.com/kunu_tattoos/",
-  shop: "South Railroad Ink",
-  city: "Phenix City, AL",
-  reviewed: "November 30, 2026",
-  /** Medianoche del 7 de diciembre en su hora (ella va por la hora de Columbus, Eastern). */
+  nombre: "Goldie",
+  revisada: "November 30, 2026",
+  /** Medianoche del 7 de diciembre en su hora (va por la hora de Columbus, Eastern). */
   expira: "2026-12-07T23:59:00-05:00",
+  tz: "America/New_York",
+  base: "/audit/kunu",
+
+  lead: "Goldie, you told us you'd like your socials to bring in more clients. Just not by paying to put more eyes on your work.",
+  h1: "Five open dates.",
+  h1Em: "Three likes.",
+  intro:
+    "On November 25 you posted your January availability: five sessions, one to six hours each. 2,019 people follow you, and the post got three likes and no comments. It's not that nobody wants your work (your Nanami piece got 44 likes, your shop announcement 53). It's that a list of dates asks a stranger to do all the work. So we didn't look for ways to get you more attention. We looked at what happens after someone already loves what you do.",
   stats: [
     { v: "2,019", k: "followers" },
     { v: "5", k: "open January dates" },
     { v: "3", k: "likes on the post that lists them" },
     { v: "0", k: "booking links in your bio" },
   ],
-};
 
-/** Las fechas que ella publicó, tal cual (post del 25-11 y destacada AVAILABILITY). */
-export const fechas = [
-  { d: "Fri, Dec 4", h: "Full day from 1:30pm", from: "AVAILABILITY highlight" },
-  { d: "Fri, Jan 8", h: "1:30–3pm · 1.5 hr" },
-  { d: "Thu, Jan 21", h: "11am–3pm · 4 hr" },
-  { d: "Fri, Jan 22", h: "1:30–7:30pm · 6 hr" },
-  { d: "Wed, Jan 27", h: "11am–4pm · 5 hr" },
-  { d: "Thu, Jan 28", h: "11am–3pm · 4 hr" },
-];
+  dijo: [
+    { ctx: "On ads", q: "I'm not a fan of the whole 'paying for ads to get more people to look at my stuff' though." },
+    { ctx: "On socials bringing you more clients", q: "That would be nice." },
+    { ctx: "On whether your flash drops bring bookings", q: "Eh not really." },
+    { ctx: "Your post, September 30", q: "I'm tired of likes, views, content creation— none of that lasts." },
+  ],
+  dijoNota:
+    "From your conversation with Nick and your own post. You also told us most of your bookings come from Facebook and your socials. Nothing below asks you to post more or to pay for ads.",
 
-/** Lo que hoy le pide a un desconocido que quiere una de esas fechas. */
-export const caminoHoy = [
-  "Sees the date in a post or a story",
-  "Opens your DMs and writes first",
-  "Waits until you're off the chair",
-  "Asks how much",
-  "Waits again for the quote",
-  "Agrees on a time",
-  "Shows up with cash",
-];
+  puntos: {
+    bio: {
+      estado: "medio",
+      titular: "Your bio sells gift certificates. It doesn't say what you tattoo.",
+      vimos: [
+        "Right now it reads “Tat Artist at South Railroad Ink”, then gift certificates with 2x credit, then “Check out designs at @kunu_designz”.",
+        "No style (semi-realism, anime, illustrative), no city, nothing that says your books are open, and nothing to tap to book. Someone from Columbus who just found your Nanami piece has to guess all four.",
+      ],
+      dia90: "Four lines: semi-realism, anime & illustrative · South Railroad Ink, Phenix City · booking this month · one link to book.",
+    },
+    puerta: {
+      estado: "falta",
+      titular: "Three links in your bio. None of them books.",
+      vimos: [
+        "TikTok, a TattooCloud portfolio with one “Send Message” button, and Bluesky. Your flash lives on @kunu_designz, whose bio says “🚫No DMs🚫”.",
+        "On November 25 you posted five open January dates; the only way to take one is “Message me to snag!”. Your AVAILABILITY highlight still lists Friday, December 4. And today's seven stories, the fish sheet from pencil to finish, have no link sticker.",
+      ],
+      recibos: [
+        { f: "enero", alt: "Your January availability post", w: 366, h: 486, pie: "Nov 25 · 3 likes · 0 comments" },
+        { f: "historia-peces", alt: "Your story: the finished bluegill, “Andddd THATS why you trust the process”", w: 646, h: 1030, pie: "Your 7 stories today · 0 links" },
+      ],
+      pasos: {
+        hoy: [
+          "Sees the date in a post or a story",
+          "Opens your DMs and writes first",
+          "Waits until you're off the chair",
+          "Asks how much",
+          "Waits again for the quote",
+          "Agrees on a time",
+          "Shows up with cash",
+        ],
+        nuevo: ["Taps the link", "Picks Jan 22", "Sends the idea and placement", "Locks it with a deposit"],
+      },
+      dia90: "One booking page with your open dates, your flash and gift certificates people can buy online, linked from your bio, Facebook and every story.",
+    },
+    precio: {
+      estado: "falta",
+      titular: "No price, no deposit, no policy before the DM.",
+      vimos: [
+        "Nowhere on your profile can a stranger see what a piece of yours starts at, what the deposit is, or how booking works. The fish sheet (“would love to tattoo these on someone”, 18 likes) and the Pokémon flash (12 likes) have no size and no price. Your pinned “25% off all anime projects” doesn't say 25% off what.",
+        "So nearly every first message is going to be “how much?”, and the people who can book look exactly like the people who can't.",
+      ],
+      recibos: [
+        { f: "scyther", alt: "Scyther used Swords Dance, Pokémon flash on @kunu_designz", w: 345, h: 490, pie: "@kunu_designz · Nov 7 · 12 likes · no price" },
+        { f: "peces", alt: "Bluegill, largemouth bass and crappie flash sheet", w: 372, h: 490, pie: "Yesterday · 18 likes · no price" },
+      ],
+      dia90: "Starting prices, your deposit and your policies answered before the DM: in a pinned post, a highlight and on the booking page. Every flash design has a size and a price.",
+    },
+    destacadas: {
+      estado: "falta",
+      titular: "Your highlights open with memes from two years ago.",
+      vimos: [
+        "Tap AVAILABILITY and you get a SpongeBob meme from 108 weeks ago; your one real date, Friday December 4, is the story behind it. POLICIES has one story: the meme. ANNOUNCEMENTS and OG Flash open the same way.",
+        "The memes are you, and they're funny. Keep them. Just put them second: someone deciding whether to trust you with their skin wants the answer first.",
+      ],
+      recibos: [
+        { f: "hl-availability-meme", alt: "First story in your AVAILABILITY highlight: a SpongeBob meme", w: 646, h: 1030, pie: "AVAILABILITY · story 1 · 108 weeks ago" },
+        { f: "hl-availability-dic4", alt: "Second story in AVAILABILITY: Friday December 4th opening, full day session starting at 1:30pm", w: 646, h: 1030, pie: "AVAILABILITY · story 2 · your one real date" },
+        { f: "hl-policies", alt: "The only story in your POLICIES highlight: a SpongeBob meme", w: 646, h: 1030, pie: "POLICIES · the only story · 108 weeks ago" },
+      ],
+      dia90: "How to book, Availability, Policies, Flash, Gift Certificates and Healed: answer first, meme second, updated every week.",
+    },
+    portafolio: {
+      estado: "medio",
+      titular: "Your pinned row is three graphics, not three tattoos.",
+      vimos: [
+        "The first thing anyone sees on your grid: an anime-discount flyer, a PROPER sponsor graphic and a gift certificate. Your Nanami piece took 4th in Best Anime & Pop Culture at the Fountain City Tattoo Expo, and you have to scroll to find it.",
+        "Your range is wide (anime, semi-realism, illustrative, florals, color). That's a strength in the chair. On a grid it makes people guess what to book you for.",
+      ],
+      recibos: [{ f: "gift", alt: "Your pinned gift certificate post", w: 404, h: 290, pie: "Pinned since Oct 28 · 6 likes" }],
+      dia90: "Your three pins are your three best pieces in the style you want more of (anime and semi-realism), and the first rows say it without a caption.",
+    },
+    prueba: {
+      estado: "medio",
+      titular: "Your clients vouch for you in the comments. Nobody sees it.",
+      vimos: [
+        "Under your deer post a client wrote: “You did a great job on mine! I love it, the green was a perfect touch.” Your Nanami piece placed at an expo. You have HEALED TATS and Mentions highlights.",
+        "That's real proof, scattered where a new person won't look. There's no Reviews highlight and no story that collects what clients say after a session.",
+      ],
+      dia90: "A Reviews highlight that grows after every session, healed photos on a schedule, and your expo placement where people can see it.",
+    },
+    dm: {
+      estado: "falta",
+      titular: "Every road ends in “message me”.",
+      vimos: [
+        "The January post: “Message me to snag!”. The anime discount: “shoot me a message”. Gift certificates: “shoot me a DM to see if I'll be in the shop”.",
+        "Nothing on your profile says how fast you reply, what you need to quote, or what happens next. Every inquiry gets a different answer depending on the day, and the ones who go quiet stay quiet.",
+      ],
+      dia90: "The same qualifying questions on every DM, a deposit request once the idea is clear, and follow-up at 48 hours and 7 days for everyone who goes quiet. Your voice, your approval.",
+    },
+  },
 
-export const caminoNuevo = [
-  "Taps the link",
-  "Picks Jan 22",
-  "Sends the idea and placement",
-  "Locks it with a deposit",
-];
+  trabajo: [
+    { f: "nanami", alt: "Kento Nanami thigh piece, 4th in Best Anime & Pop Culture at Fountain City Tattoo Expo", n: "44 likes" },
+    { f: "ryuk", alt: "Ryuk hand tattoo", n: "21 likes" },
+    { f: "venados", alt: "Two mushroom-antler deer, natural and whimsical", n: "22 likes" },
+    { f: "colibri", alt: "Neutral-toned hummingbird and hibiscus memorial piece", n: "34 likes" },
+  ],
 
-/** Las puertas que tiene hoy: los tres enlaces de la bio y la cuenta de flash. */
-export const puertas = [
-  { k: "Bio link 1", v: "TikTok", d: "Your videos. No dates, no prices." },
-  { k: "Bio link 2", v: "TattooCloud", d: "A good portfolio and a long bio. One “Send Message” button. No dates, no prices." },
-  { k: "Bio link 3", v: "Bluesky", d: "Another place to follow you. Not a place to book." },
-  { k: "Your flash", v: "@kunu_designz", d: "59 designs, 98 followers, and the bio says “🚫No DMs🚫”." },
-];
-
-/** Su trabajo, para que quede claro que el problema no es el arte. */
-export const trabajo = [
-  { f: "nanami", alt: "Kento Nanami thigh piece, 4th in Best Anime & Pop Culture at Fountain City Tattoo Expo", n: "44 likes" },
-  { f: "ryuk", alt: "Ryuk hand tattoo", n: "21 likes" },
-  { f: "venados", alt: "Two mushroom-antler deer, natural and whimsical", n: "22 likes" },
-  { f: "colibri", alt: "Neutral-toned hummingbird and hibiscus memorial piece", n: "34 likes" },
-];
-
-export const regalos = {
-  bio: `Goldie · semi-realism, anime & illustrative
+  regalos: [
+    {
+      titulo: "A bio that says what, where, when and where to tap.",
+      nota: "Keep she/her in the pronouns field. Until you have a booking page, point the link at your January post so the promise and the link match.",
+      texto: `Goldie · semi-realism, anime & illustrative
 South Railroad Ink · Phenix City, AL
 Booking January · Wed–Fri
 ↓ Dates, flash & gift certificates`,
-  bioNote:
-    "Four lines: what you tattoo, where, when, and what to tap. Keep she/her in the pronouns field. Until you have a booking page, point the link at your January post so the promise and the link match.",
-  fechas: `OPEN DATES ✦
+    },
+    {
+      titulo: "An AVAILABILITY story that answers first.",
+      nota: "Post it as one story and make it the FIRST thing in AVAILABILITY (keep the SpongeBob, just put him second). Cross a date off the moment it's taken: a list that shrinks sells the rest. Drop Dec 4 if it's already gone.",
+      texto: `OPEN DATES ✦
 
 Fri Dec 4 · full day from 1:30pm
 Fri Jan 8 · 1:30–3pm (1.5 hr)
@@ -100,9 +164,11 @@ Thu Jan 28 · 11am–3pm (4 hr)
 
 DM me the date + your idea, placement & size
 Jan 29: birthday flash sale 🎂`,
-  fechasNote:
-    "Post it as one story and make it the FIRST thing in AVAILABILITY (keep the SpongeBob, just put him second). Cross a date off the moment it's taken: a list that shrinks sells the rest. Drop Dec 4 if it's already gone.",
-  politicas: `HOW BOOKING WORKS ✦
+    },
+    {
+      titulo: "Policies people can actually read.",
+      nota: "Your POLICIES highlight has one story: the meme. This is the story to put after it. Everything in brackets is yours to fill: we never guess your prices or your rules.",
+      texto: `HOW BOOKING WORKS ✦
 
 1. DM me your idea, placement, size & a reference
 2. I reply with a quote and a date
@@ -112,17 +178,21 @@ Jan 29: birthday flash sale 🎂`,
 Shop is cash only (there's an ATM)
 South Railroad Ink · Phenix City, AL
 I go by Columbus time (Eastern)`,
-  politicasNote:
-    "Your POLICIES highlight has one story: the meme. This is the story to put after it. Everything in brackets is yours to fill: we never guess your prices or your rules.",
-  flash: `[NAME] ✦ available flash
+    },
+    {
+      titulo: "A caption that turns flash into a booking.",
+      nota: "For every design on @kunu_designz and every flash sheet like the fish. It turns “that's cool” into “that one's mine”. Use it for the Jan 29 sale too.",
+      texto: `[NAME] ✦ available flash
 
 Size: [x] in · best on [placement]
 Starts at $[price]
 Want it? DM me “[NAME]” and I'll send you dates.
 [One of one: once it's claimed, it's gone.]`,
-  flashNote:
-    "For every design on @kunu_designz and every flash sheet like the fish. It turns “that's cool” into “that one's mine”. Use it for the Jan 29 sale too.",
-  dm: `Hey! Thanks for reaching out 💙
+    },
+    {
+      titulo: "The answer to “how much?”",
+      nota: "It asks for what you need to quote, offers real dates, and ends with a question so the conversation doesn't die.",
+      texto: `Hey! Thanks for reaching out 💙
 
 To quote it I just need 3 things:
 • placement
@@ -130,6 +200,52 @@ To quote it I just need 3 things:
 • a reference
 
 I've got openings on [dates]. Want me to hold one for you?`,
-  dmNote:
-    "For the “how much?” DM. It asks for what you need to quote, offers real dates, and ends with a question so the conversation doesn't die.",
+    },
+  ],
+
+  fases: [
+    {
+      d: "Days 1–15",
+      t: "Foundation",
+      items: [
+        "New bio, pins and highlights: Availability, How to book, Policies, Flash, Gift Certificates",
+        "One booking page: your dates, deposit and flash in one link",
+        "Gift certificates sold online, in time for December",
+        "DM scripts in your voice, approved by you",
+      ],
+    },
+    {
+      d: "Days 15–30",
+      t: "Launch",
+      items: [
+        "The link in your bio, on Facebook and on every story",
+        "Every flash design priced and claimable",
+        "Your January dates offered to the people who already follow you",
+        "Weekly dashboard live",
+      ],
+    },
+    {
+      d: "Days 30–60",
+      t: "Optimization",
+      items: [
+        "Your Jan 29 birthday flash sale run as a real drop",
+        "Follow-up on every conversation that went quiet",
+        "Reviews collected after every session",
+        "Learn which designs and posts bring deposits",
+      ],
+    },
+    {
+      d: "Days 60–90",
+      t: "Predictability",
+      items: [
+        "Your calendar opened month by month, with a waitlist",
+        "Flash drops on a schedule people can expect",
+        "A clear read of what each booking costs you",
+        "Decide together whether ads make sense, only if you want them",
+      ],
+    },
+  ],
+  anuncios:
+    "No ad spend in this plan. Everything above works with the people who already follow you and your Facebook. Ads stay optional: we'd only bring them up once the door is converting, and only if you want them.",
+  cierre: "Your calendar shouldn't depend on who DMs first.",
 };
