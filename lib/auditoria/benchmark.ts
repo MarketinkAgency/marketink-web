@@ -137,6 +137,21 @@ export const CITAS_PROMEDIO = { min: 25, max: 30 };
 /** Arreglos que se regalan; el resto se ve borroso y lleva a «Start the plan». */
 export const REGALOS_ABIERTOS = 2;
 
+/**
+ * El arreglo final (el 6), siempre bloqueado y destacado: es el producto.
+ * «Built to» y el aviso van a propósito: es la meta del sistema, no una
+ * garantía de reservas (la web dice «No te prometemos reservas»).
+ */
+export const FIX_FINAL = {
+  k: "The one that pays for everything",
+  titulo: "Clients from Instagram, every month.",
+  d: "Campaigns that put your work in front of people who want your style, one door to book, and a DM desk that turns them into deposits.",
+  meta: "Built to get you to 20–25 booked appointments a month by day 90.",
+  aviso: "A target, not a guarantee: it depends on your city, prices and availability.",
+  oculto:
+    "Audience by city and style · creatives from your best pieces · budget split by week · message objective · qualifying questions · deposit flow · follow-up at 48 h and 7 days · weekly dashboard · monthly scale-up of what books",
+};
+
 export type Recibo = { f: string; alt: string; w: number; h: number; pie: string };
 
 export type PuntoArtista = {

@@ -238,3 +238,154 @@
   color: #fff;
   background: var(--color-blood);
 }
+
+/* ═══ NARRATIVA EN TRES PARTES (2026-11-30) ══════════════════════
+   Las partes claras (.sheet.au-light) cortan el negro para que se lea la
+   historia: dónde estás (hueso) → los 7 puntos (negro) → lo que es posible
+   (hueso) → tu plan (negro) → cierre (rojo). Dentro de .au-light los
+   colores de Tailwind pensados para fondo negro se pasan a tinta negra.
+   Este CSS no va en capa, así que gana a las utilidades de Tailwind. */
+
+/* portadilla de cada parte */
+.au-part { display: grid; gap: 14px; margin-bottom: clamp(48px, 7vw, 88px); }
+.au-part-n {
+  justify-self: start;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-blood);
+}
+.au-part-t { font-size: clamp(48px, 8vw, 112px); line-height: 0.95; color: var(--color-bone); }
+.au-part-d { max-width: 52ch; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; color: var(--color-muted); }
+
+/* etiqueta pequeña */
+.au-k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-faint); }
+
+/* testimonio */
+.au-testimonio { border-top: 2px solid var(--color-bone); padding-top: 28px; }
+.au-testimonio-t { font-size: clamp(32px, 4.6vw, 60px); line-height: 1; max-width: 18ch; color: var(--color-bone); }
+.au-testimonio blockquote p { margin-top: 20px; max-width: 64ch; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.6; color: var(--color-muted); }
+.au-testimonio figcaption { margin-top: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-faint); }
+.au-testimonio figcaption b { color: var(--color-bone); }
+
+/* — tinta negra sobre hueso ——————————————————————————— */
+.au-light .text-bone,
+.au-light .au-part-t,
+.au-light .au-testimonio-t,
+.au-light .au-testimonio figcaption b,
+.au-light .au-quote p { color: var(--color-void); }
+.au-light .text-muted,
+.au-light .au-part-d,
+.au-light .au-testimonio blockquote p { color: rgba(7, 7, 8, 0.74); }
+.au-light .text-faint,
+.au-light .au-k,
+.au-light .au-testimonio figcaption { color: rgba(7, 7, 8, 0.64); }
+.au-light .au-testimonio { border-top-color: var(--color-void); }
+.au-light [class*="border-white/"] { border-color: rgba(7, 7, 8, 0.14); }
+/* el rojo sobre hueso no pasa AA en letra pequeña: las etiquetas de 11 px van en negro */
+.au-light .text-blood.text-\[11px\] { color: var(--color-void); }
+
+/* deslizadores sobre hueso */
+.au-light .range-flash {
+  background: linear-gradient(90deg, var(--color-blood) 0 var(--p), rgba(7, 7, 8, 0.18) var(--p) 100%) center / 100% 6px no-repeat;
+}
+.au-light .range-flash:focus-visible { outline-color: var(--color-void); }
+.au-light .range-flash::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--color-void); }
+.au-light .range-flash::-moz-range-thumb { box-shadow: 0 0 0 3px var(--color-void); }
+
+/* Boost vs. campaña sobre hueso */
+.au-light .au-vs { border-top-color: var(--color-void); }
+.au-light .au-vs-head,
+.au-light .au-vs-row { border-bottom-color: rgba(7, 7, 8, 0.14); }
+.au-light .au-vs-head,
+.au-light .au-vs-row [role="rowheader"] { color: rgba(7, 7, 8, 0.64); }
+.au-light .au-vs-head .is-mk { color: var(--color-void); }
+.au-light .au-vs-head .is-mk::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--color-blood);
+}
+.au-light .au-vs-row [role="cell"] { color: rgba(7, 7, 8, 0.7); }
+.au-light .au-vs-row .is-mk { color: var(--color-void); }
+
+/* el embudo sobre hueso: barras de tinta y el final en rojo lleno */
+.au-light .au-funnel li { background: rgba(7, 7, 8, 0.05); box-shadow: inset 3px 0 0 rgba(7, 7, 8, 0.4); }
+.au-light .au-funnel li b { color: var(--color-void); }
+.au-light .au-funnel li span { color: rgba(7, 7, 8, 0.7); }
+.au-light .au-funnel li.is-end { background: var(--color-blood); box-shadow: none; }
+.au-light .au-funnel li.is-end b,
+.au-light .au-funnel li.is-end span { color: #fff; }
+
+/* — el arreglo 6: el sistema, destacado y bloqueado ——————————— */
+.au-fix-final {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: clamp(26px, 4vw, 48px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(110% 70% at 100% 0%, rgba(225, 6, 0, 0.2), transparent 62%), var(--color-panel);
+  box-shadow: inset 0 0 0 2px var(--color-blood), 0 30px 80px -36px rgba(225, 6, 0, 0.55);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.au-fix-final > * { display: block; }
+.au-fix-final-k {
+  justify-self: start;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-blood);
+}
+.au-fix-final-t { font-size: clamp(36px, 5.6vw, 76px); line-height: 1; max-width: 17ch; color: var(--color-bone); }
+.au-fix-final-d { max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--color-muted); }
+.au-fix-final-meta { max-width: 40ch; font-size: clamp(18px, 2vw, 23px); font-weight: 700; line-height: 1.35; color: var(--color-bone); }
+.au-fix-final-lock {
+  position: relative;
+  min-height: 150px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.au-fix-final-lock .au-lock-cta { background: linear-gradient(180deg, rgba(225, 6, 0, 0.3), rgba(225, 6, 0, 0.6)); }
+.au-fix-final-aviso { font-size: 12px; line-height: 1.5; color: var(--color-faint); }
+.au-fix-final:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--color-blood), 0 36px 90px -30px rgba(225, 6, 0, 0.7); }
+.au-fix-final:hover .au-lock-cta { background: linear-gradient(180deg, rgba(225, 6, 0, 0.5), rgba(225, 6, 0, 0.78)); }
+.au-fix-final:focus-visible { outline: 2px solid var(--color-bone); outline-offset: 4px; }
+@media (min-width: 1024px) {
+  /* en escritorio el bloqueado va a la derecha, a la altura del titular */
+  .au-fix-final { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 48px; align-items: start; }
+  .au-fix-final-k,
+  .au-fix-final-aviso { grid-column: 1 / -1; }
+  .au-fix-final-t,
+  .au-fix-final-d,
+  .au-fix-final-meta { grid-column: 1; }
+  .au-fix-final-lock { grid-column: 2; grid-row: 2 / span 3; align-self: stretch; min-height: 220px; }
+  .au-fix-final-lock .au-lock-text { padding-top: 32px; }
+}
+
+/* — cierre en rojo ——————————————————————————————————— */
+.au-final { background: var(--color-blood); color: #fff; }
+.au-final-g {
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.au-final a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .au-fix-final,
+  .au-fix-final:hover { transition: none; transform: none; }
+}
