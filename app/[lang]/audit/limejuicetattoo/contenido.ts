@@ -201,8 +201,14 @@ Want me to hold it for you?`,
   motor: {
     intro:
       "You told us your ads attract a lot of bots, and that running them feels like a waste since IG changed the ad settings. That's what happens when an ad is built to be seen or clicked. Built to start real conversations with people in Philly who want fineline and surreal work, filtered before they reach your DMs and judged by deposits, it's a different tool.",
-    precio: 800, // ~$14,400 / 18 depósitos: el precio medio que sale del caso real
+    precio: 400, // el ejemplo del dueño para Tash (18 citas a $400)
   },
+  urgencia: [
+    "Your ads keep paying for bots, and the window shoppers get the same time from you as the people ready to book.",
+    "Same-day openings go out as “DM me” over a coffee, and close before a stranger works out how to grab one.",
+    "The people looking for an artist who works with their budget never find out that's you.",
+    "Clients who'd come back go cold for a week or two before anyone follows up.",
+  ],
 
   fases: [
     {

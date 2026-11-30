@@ -2,7 +2,19 @@ import Link from "next/link";
 import { copy, site } from "@/lib/copy";
 import { plan } from "@/lib/plan";
 import { entity } from "@/lib/legal";
-import { BENCHMARK, BOOST_VS, ESTADOS, ROLES, SEMANAL, type Auditoria as Datos, type Estado, type Recibo } from "@/lib/auditoria/benchmark";
+import {
+  BENCHMARK,
+  BOOST_VS,
+  CITAS_PROMEDIO,
+  ESTADOS,
+  PLAN_MENSUAL,
+  REGALOS_ABIERTOS,
+  ROLES,
+  SEMANAL,
+  type Auditoria as Datos,
+  type Estado,
+  type Recibo,
+} from "@/lib/auditoria/benchmark";
 import Retorno from "./Retorno";
 import AuditExpiry from "@/components/AuditExpiry";
 import CuposChip from "@/components/CuposChip";
@@ -57,6 +69,12 @@ function Shot({ base, r }: { base: string; r: Recibo }) {
 }
 
 const H2 = "flash-type max-w-[18ch] text-[clamp(32px,5vw,64px)] leading-[1.04]";
+
+/** Revuelve las palabras de un arreglo bloqueado (siempre igual, sin azar) para que no se lea aunque se quite el desenfoque. */
+function revolver(t: string) {
+  const w = t.replace(/\n+/g, " ").split(" ").filter(Boolean);
+  return w.map((_, i) => w[(i * 7 + 3) % w.length]).join(" ");
+}
 
 export default function Auditoria({ a }: { a: Datos }) {
   /* El botón es para pagar y empezar. Si el enlace de pago se apaga en Vercel, cae a Instagram: nunca un botón muerto. */
@@ -309,31 +327,105 @@ export default function Auditoria({ a }: { a: Datos }) {
               {inversion.v} in ads turned into {embudo[embudo.length - 1].n} in booked value: {retorno.n} what was spent.
             </p>
           </div>
-          <Retorno precio={a.motor.precio} depositos={18} inversion={1800} aviso={metricas.disclaimer + " This applies one real campaign to your price: it's an illustration, not a projection or a promise."} />
+          {/* en lo que se convierte: el promedio de nuestros artistas */}
+          <div className="rounded-[18px] p-7 ring-1 ring-white/[0.12] sm:p-9">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-faint">What it turns into</p>
+            <p className="flash-type mt-4 text-[clamp(64px,8vw,110px)] leading-[0.9] text-blood">
+              {CITAS_PROMEDIO.min}–{CITAS_PROMEDIO.max}
+            </p>
+            <p className="mt-3 text-[18px] font-semibold leading-snug text-bone">
+              booked appointments a month: what our artists average once the system is running.
+            </p>
+            <p className="mt-5 border-l-2 border-blood pl-4 text-[14.5px] leading-relaxed text-muted">
+              {casos.items[1].name}, {casos.items[1].studio}: {casos.items[1].big} {casos.items[1].unit} in {casos.items[1].span}.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── por qué empezar ahora ─────────────────────────────────── */}
+      <section className="wrap mt-20 border-t border-white/[0.06] pt-20 sm:pt-24">
+        <Tag>Why start now</Tag>
+        <h2 className="flash-type max-w-[20ch] text-[clamp(32px,5vw,64px)] leading-[1.04]">
+          What {CITAS_PROMEDIO.min} bookings a month is worth at your price.
+        </h2>
+        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+          <Retorno
+            precio={a.motor.precio}
+            citas={CITAS_PROMEDIO.min}
+            plan={PLAN_MENSUAL}
+            aviso="Illustrative, with your own numbers. Results from real clients vary by city, style, pricing, portfolio and availability; they're not typical or guaranteed."
+          />
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blood">Every week without it</p>
+            <ul className="mt-5 space-y-4">
+              {a.urgencia.map((u) => (
+                <li key={u} className="flex gap-3 text-[16px] leading-relaxed text-bone">
+                  <span className="mt-[9px] size-2 shrink-0 bg-blood" aria-hidden />
+                  {u}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-[16px] leading-relaxed text-muted">
+              Start this week and days 1 to 15 (your booking page, your highlights and your first campaign) are done before the
+              holidays, not after them.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href={pagar} className="inline-flex items-center justify-center bg-blood px-8 py-4 text-[13px] font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#ff1f17]">
+                Start the plan →
+              </a>
+              <CuposChip label="spots left this month" label1="spot left this month" />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── 04 · regalos ──────────────────────────────────────── */}
       <section className="wrap mt-20 border-t border-white/[0.06] pt-20 sm:pt-24">
         <Tag>Yours to keep</Tag>
-        <h2 className={H2}>{a.regalos.length} fixes you can do tonight. Free.</h2>
-        <p className="mt-5 max-w-[58ch] text-[16px] leading-relaxed text-muted">No charge, no catch. They expire on {fechaExp}.</p>
+        <h2 className={H2}>
+          {a.regalos.length} fixes. {REGALOS_ABIERTOS === 2 ? "Two" : REGALOS_ABIERTOS} are yours tonight, free.
+        </h2>
+        <p className="mt-5 max-w-[58ch] text-[16px] leading-relaxed text-muted">
+          No charge, no catch: they expire on {fechaExp}. The other {a.regalos.length - REGALOS_ABIERTOS} come with the plan, written
+          for you and set up by us.
+        </p>
 
         <p className="expira-aviso mt-8 hidden rounded-[14px] bg-panel p-6 text-[15px] text-muted ring-1 ring-blood/40">
           These expired on {fechaExp}. Start the plan and we&apos;ll set all of it up for you.
         </p>
 
         <div className="expira-oculto mt-12 space-y-14">
-          {a.regalos.map((r, i) => (
-            <div key={r.titulo} className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blood">Fix {i + 1}</p>
-                <h3 className="mt-2 text-[22px] font-bold text-bone">{r.titulo}</h3>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{r.nota}</p>
+          {a.regalos.map((r, i) =>
+            i < REGALOS_ABIERTOS ? (
+              <div key={r.titulo} className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blood">Fix {i + 1} · free</p>
+                  <h3 className="mt-2 text-[22px] font-bold text-bone">{r.titulo}</h3>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{r.nota}</p>
+                </div>
+                <CopyText text={r.texto} label="Copy" done="Copied" />
               </div>
-              <CopyText text={r.texto} label="Copy" done="Copied" />
-            </div>
-          ))}
+            ) : (
+              /* Bloqueado: el título se ve, el texto no. En el HTML va revuelto
+                 (palabras en otro orden), así que no se puede leer ni copiando. */
+              <div key={r.titulo} className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-faint">Fix {i + 1} · with the plan</p>
+                  <h3 className="mt-2 text-[22px] font-bold text-bone">{r.titulo}</h3>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-muted">Written for you and set up by us in days 1 to 15.</p>
+                </div>
+                <a href="#empezar" className="au-lock" aria-label={`Unlock fix ${i + 1} with the plan`}>
+                  <span className="au-lock-text" aria-hidden>
+                    {revolver(r.texto)}
+                  </span>
+                  <span className="au-lock-cta">
+                    <span aria-hidden>🔒</span> Unlock with the plan →
+                  </span>
+                </a>
+              </div>
+            )
+          )}
         </div>
       </section>
 

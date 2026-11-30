@@ -181,6 +181,46 @@
 .au-funnel li.is-end { background: rgba(225, 6, 0, 0.14); box-shadow: inset 3px 0 0 var(--color-blood); }
 .au-funnel li.is-end b { color: #fff; }
 
+/* arreglos bloqueados: el texto (revuelto) se ve borroso y todo el bloque lleva a «Start the plan» */
+.au-lock {
+  position: relative;
+  display: block;
+  min-height: 170px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-panel);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.au-lock-text {
+  display: block;
+  padding: 48px 24px 24px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-bone);
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+}
+.au-lock-cta {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(16, 16, 18, 0.35), rgba(16, 16, 18, 0.75));
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  transition: background 0.3s var(--ease);
+}
+.au-lock-cta > span { font-size: 22px; letter-spacing: 0; }
+.au-lock:hover .au-lock-cta,
+.au-lock:focus-visible .au-lock-cta { background: linear-gradient(180deg, rgba(225, 6, 0, 0.25), rgba(225, 6, 0, 0.45)); }
+.au-lock:focus-visible { outline: 2px solid var(--color-bone); outline-offset: 3px; }
+
 /* el marcador del día 90 */
 .au-day90 { display: grid; gap: 14px; }
 .au-day90 li { display: flex; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--color-muted); }

@@ -126,6 +126,17 @@ export const ROLES: { k: string; d: string }[] = [
   { k: "An analyst", d: "One dashboard from inquiry to deposit, and what each booking cost." },
 ];
 
+/**
+ * El plan y lo que logran nuestros artistas. Lo indicó el dueño el 30-11-2026:
+ * el plan cuesta 720 USD al mes (NO se escribe en la página: solo se usa para
+ * decir «menos de N de tus tatuajes») y los artistas de MarketINK reservan en
+ * promedio 25–30 citas al mes con el sistema funcionando.
+ */
+export const PLAN_MENSUAL = 720;
+export const CITAS_PROMEDIO = { min: 25, max: 30 };
+/** Arreglos que se regalan; el resto se ve borroso y lleva a «Start the plan». */
+export const REGALOS_ABIERTOS = 2;
+
 export type Recibo = { f: string; alt: string; w: number; h: number; pie: string };
 
 export type PuntoArtista = {
@@ -166,6 +177,8 @@ export type Auditoria = {
   regalos: { titulo: string; nota: string; texto: string }[];
   /** El motor: por qué anuncios en su caso (con lo que nos dijo) y el precio inicial de la calculadora. */
   motor: { intro: string; precio: number };
+  /** Lo que le cuesta cada semana sin el sistema, con sus propios datos. */
+  urgencia: string[];
   /** Los 90 días, en cuatro fases (mismas fases que la web: 1–15, 15–30, 30–60, 60–90). */
   fases: { d: string; t: string; items: string[] }[];
   /** Qué pasa con los anuncios en su caso. */

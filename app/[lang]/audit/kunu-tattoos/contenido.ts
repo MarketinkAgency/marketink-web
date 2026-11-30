@@ -206,8 +206,14 @@ I've got openings on [dates]. Want me to hold one for you?`,
   motor: {
     intro:
       "You told us you're not a fan of paying for ads to get more people to look at your stuff. You're right about the looking: that's what the Boost button sells, and it's money gone. A real campaign is something else. It puts your anime and semi-realism in front of people around Columbus and Phenix City who want to get tattooed now, sends them to your booking page, and is judged by one number: deposits.",
-    precio: 800, // ~$14,400 / 18 depósitos: el precio medio que sale del caso real
+    precio: 400,
   },
+  urgencia: [
+    "Your five January dates wait for someone brave enough to DM first.",
+    "Gift certificates stay cash only, in person, right through the holidays.",
+    "Your flash keeps ending at “that's cool” instead of “that one's mine”.",
+    "Every conversation that goes quiet stays quiet.",
+  ],
 
   fases: [
     {
