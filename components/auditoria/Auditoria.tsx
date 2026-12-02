@@ -158,7 +158,7 @@ export default function Auditoria({ a }: { a: Datos }) {
       {/* ═══ PARTE 1 · WHERE YOU ARE ═══════════════════════════════ */}
       <section className="sheet au-light py-20 sm:py-28">
         <div className="wrap">
-          <Parte n="1" t="Where you are" d="What you told us, and what your profile says today against the seven things every booked-out profile has." />
+          <Parte n="1" t="Where you are" d="Your own words, and what your profile says today against the seven things every booked-out profile has." />
           <Tag>In your words</Tag>
           <div className="grid gap-6 md:grid-cols-2">
             {a.dijo.map((d) => (
@@ -242,7 +242,9 @@ export default function Auditoria({ a }: { a: Datos }) {
                 ))}
               </div>
               {p.recibos?.length ? (
-                <div className={`grid gap-4 ${p.recibos.length > 1 ? "grid-cols-2" : "mx-auto w-full max-w-[300px]"}`}>
+                <div
+                  className={`grid gap-4 ${p.recibos.every((r) => r.ancho) ? "" : p.recibos.length > 1 ? "grid-cols-2" : "mx-auto w-full max-w-[300px]"}`}
+                >
                   {p.recibos.map((r) => (
                     <Shot key={r.f} base={a.base} r={r} />
                   ))}

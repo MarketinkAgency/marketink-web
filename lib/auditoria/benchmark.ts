@@ -152,7 +152,8 @@ export const FIX_FINAL = {
     "Audience by city and style · creatives from your best pieces · budget split by week · message objective · qualifying questions · deposit flow · follow-up at 48 h and 7 days · weekly dashboard · monthly scale-up of what books",
 };
 
-export type Recibo = { f: string; alt: string; w: number; h: number; pie: string };
+/** `ancho`: captura horizontal (perfil, cuadrícula, enlaces) que se muestra a todo el ancho de la columna y apilada. */
+export type Recibo = { f: string; alt: string; w: number; h: number; pie: string; ancho?: boolean };
 
 export type PuntoArtista = {
   estado: Estado;

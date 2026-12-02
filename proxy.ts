@@ -34,6 +34,8 @@ const EXPIRAN: { prefijos: string[]; hasta: string }[] = [
   { prefijos: ["/en/audit/kunu-tattoos", "/audit/kunu/"], hasta: "2026-12-07T23:59:00-05:00" },
   /* Auditoría de Tash (@limejuicetattoo): caduca entera el 7-12-2026 a las 23:59 de Filadelfia. */
   { prefijos: ["/en/audit/limejuicetattoo", "/audit/limejuice/"], hasta: "2026-12-07T23:59:00-05:00" },
+  /* Auditoría de Eli (@tattoosby_eli): reunión el 2-12; caduca entera el 9-12-2026 a las 23:59 de Fort Lauderdale. */
+  { prefijos: ["/en/audit/tattoosby-eli", "/audit/eli/"], hasta: "2026-12-09T23:59:00-05:00" },
 ];
 
 function caducada(pathname: string) {
