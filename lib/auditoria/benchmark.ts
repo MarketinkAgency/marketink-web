@@ -192,7 +192,14 @@ export type Auditoria = {
   trabajo: { f: string; alt: string; n: string }[];
   regalos: { titulo: string; nota: string; texto: string }[];
   /** El motor: por qué anuncios en su caso (con lo que nos dijo) y el precio inicial de la calculadora. */
-  motor: { intro: string; precio: number };
+  motor: {
+    intro: string;
+    precio: number;
+    /** Solo si el artista no cobra en dólares: símbolo, cambio del día y aviso de que el plan se cobra en USD. */
+    moneda?: { simbolo: string; porUsd: number; nota: string };
+  };
+  /** Frase del plazo junto a la calculadora. Sin ella sale la de siempre («before the holidays»). */
+  arranque?: string;
   /** Lo que le cuesta cada semana sin el sistema, con sus propios datos. */
   urgencia: string[];
   /** Los 90 días, en cuatro fases (mismas fases que la web: 1–15, 15–30, 30–60, 60–90). */

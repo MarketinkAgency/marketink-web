@@ -390,8 +390,9 @@ export default function Auditoria({ a }: { a: Datos }) {
               <Retorno
                 precio={a.motor.precio}
                 citas={CITAS_PROMEDIO.min}
-                plan={PLAN_MENSUAL}
-                aviso="Illustrative, with your own numbers. Results from real clients vary by city, style, pricing, portfolio and availability; they're not typical or guaranteed."
+                plan={PLAN_MENSUAL * (a.motor.moneda?.porUsd ?? 1)}
+                simbolo={a.motor.moneda?.simbolo}
+                aviso={`Illustrative, with your own numbers. Results from real clients vary by city, style, pricing, portfolio and availability; they're not typical or guaranteed.${a.motor.moneda ? ` ${a.motor.moneda.nota}` : ""}`}
               />
               <div>
                 <p className="au-k">Every week without it</p>
@@ -404,8 +405,8 @@ export default function Auditoria({ a }: { a: Datos }) {
                   ))}
                 </ul>
                 <p className="mt-8 text-[16px] leading-relaxed text-muted">
-                  Start this week and days 1 to 15 (your booking page, your highlights and your first campaign) are done before the
-                  holidays, not after them.
+                  {a.arranque ??
+                    "Start this week and days 1 to 15 (your booking page, your highlights and your first campaign) are done before the holidays, not after them."}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a href={pagar} className="inline-flex items-center justify-center bg-blood px-8 py-4 text-[13px] font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#ff1f17]">

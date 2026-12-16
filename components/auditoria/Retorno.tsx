@@ -22,19 +22,22 @@ export default function Retorno({
   citas,
   plan,
   aviso,
+  simbolo = "$",
 }: {
   precio: number;
   citas: number;
   /** Costo mensual del plan. Se usa para el cálculo, no se escribe. */
   plan: number;
   aviso: string;
+  /** Símbolo de la moneda del artista; `plan` ya viene convertido. Por defecto, dólares. */
+  simbolo?: string;
 }) {
   const [p, setP] = useState(precio);
   const [c, setC] = useState(citas);
   const mes = p * c;
   const tatuajes = plan / p;
   const pct = (plan / mes) * 100;
-  const usd = (n: number) => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  const dinero = (n: number) => simbolo + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
   /* «menos de 2 de tus tatuajes» si 720/precio no es exacto; «1 de tus tatuajes» si lo es */
   const cuantos = Number.isInteger(tatuajes) ? `${tatuajes}` : `less than ${Math.ceil(tatuajes)}`;
 
@@ -44,7 +47,7 @@ export default function Retorno({
 
       <label htmlFor="au-precio" className="mt-6 flex items-end justify-between gap-4">
         <span className="text-[14.5px] text-muted">Your average tattoo</span>
-        <b className="flash-type text-[clamp(26px,2.8vw,36px)] font-normal leading-none text-bone">{usd(p)}</b>
+        <b className="flash-type text-[clamp(26px,2.8vw,36px)] font-normal leading-none text-bone">{dinero(p)}</b>
       </label>
       <input
         id="au-precio"
@@ -78,10 +81,10 @@ export default function Retorno({
 
       <div className="mt-8 border-t border-white/[0.1] pt-7" aria-live="polite">
         <p className="text-[13px] text-muted">
-          {c} appointments × {usd(p)}
+          {c} appointments × {dinero(p)}
         </p>
         <p className="flash-type mt-1 text-[clamp(44px,6vw,76px)] leading-none text-blood">
-          {usd(mes)}
+          {dinero(mes)}
           <span className="ml-2 text-[0.4em] text-bone">a month</span>
         </p>
         <p className="mt-4 text-[16px] leading-snug text-bone">
