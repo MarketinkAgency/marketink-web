@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLang, LOCALES, site } from "@/lib/copy";
 import Ink from "@/components/Ink";
+import Rich from "@/components/Rich";
+import { payNote } from "@/lib/legal";
 
 /**
  * DESPUÉS DE PAGAR
@@ -127,6 +129,9 @@ export default async function Welcome({ params }: { params: Promise<{ lang: stri
         </div>
 
         <p className="mt-12 max-w-[58ch] text-[13px] leading-relaxed text-faint">{c.receipt}</p>
+        <p className="mt-4 max-w-[58ch] text-[13px] leading-relaxed text-faint">
+          <Rich text={payNote[lang].after} />
+        </p>
       </section>
     </main>
   );

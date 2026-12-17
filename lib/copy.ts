@@ -231,10 +231,11 @@ export const copy = {
     },
     consent: {
       title: "Cookies",
-      body: "Usamos cookies de medición para saber qué campañas traen consultas reales. No se cargan hasta que lo aceptes, y no vendemos tus datos.",
+      body: "Usamos cookies de medición para saber qué campañas traen consultas reales, y el calendario de Calendly usa las suyas. Nada de eso se carga hasta que lo aceptes, y no vendemos tus datos.",
       all: "Aceptar",
       necessary: "Solo lo necesario",
       more: "Leer la política de privacidad",
+      change: "Cambiar cookies",
     },
     trust: {
       label: "Trabajamos con",
@@ -371,7 +372,9 @@ export const copy = {
       title: "Elige tu hora. Sin salir de aquí.",
       sub: "15 minutos, por videollamada. Revisamos tu Instagram, tu ciudad y tu proceso actual de consultas. Si no vemos una oportunidad clara, te lo decimos en la misma llamada.",
       loading: "Cargando el calendario…",
-      fallback: "Abrir el calendario",
+      fallback: "Agendar en calendly.com",
+      ask: "El calendario es de Calendly, un servicio externo que usa sus propias cookies y recibe los datos que escribas. [Política de privacidad](/es/legal/privacidad)",
+      show: "Ver el calendario",
       intake: "Entrada de {mes}",
       /* Singular aparte: «1 cupos disponibles» delata que el número es
          una plantilla y no una cuenta real, justo en el sitio donde más
@@ -607,10 +610,11 @@ export const copy = {
     },
     consent: {
       title: "Cookies",
-      body: "We use measurement cookies to see which campaigns bring real inquiries. Nothing loads until you accept, and we don't sell your data.",
+      body: "We use measurement cookies to see which campaigns bring real inquiries, and the Calendly calendar uses its own. None of that loads until you accept, and we don't sell your data.",
       all: "Accept",
       necessary: "Only what's necessary",
       more: "Read the privacy policy",
+      change: "Cookie settings",
     },
     trust: {
       label: "We work with",
@@ -747,7 +751,9 @@ export const copy = {
       title: "Pick your time. Without leaving this page.",
       sub: "15 minutes, over video. We review your Instagram, your city and your current inquiry process. If we don't see a clear opportunity, we'll tell you on the call.",
       loading: "Loading the calendar…",
-      fallback: "Open the calendar",
+      fallback: "Book on calendly.com",
+      ask: "The calendar is run by Calendly, an outside service that uses its own cookies and receives the details you enter. [Privacy policy](/en/legal/privacidad)",
+      show: "Show the calendar",
       intake: "{month} intake",
       remaining: "spots remaining",
       remaining1: "spot remaining",

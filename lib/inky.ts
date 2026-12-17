@@ -15,6 +15,8 @@ import type { Lang } from "@/lib/copy";
  * · Ninguna cifra de resultados. Los únicos números son los precios (dados
  *   por el dueño) y el caso de LVL Tattoo, que se lee de lib/copy.ts para no
  *   duplicar cifras verificadas.
+ * · Donde dice «gratis» se dice también que pide tarjeta y que después cobra
+ *   cada mes: son las condiciones de inky.marketink.app/pricing.
  * · La conversación del hero es un ejemplo y lo dice. No lleva precios.
  */
 
@@ -55,6 +57,7 @@ type InkyCopy = {
     includesLabel: string;
     includes: string[];
     soon: string;
+    legal: string;
     plans: Plan[];
   };
   faq: { tag: string; title: string; items: Faq[] };
@@ -66,7 +69,7 @@ export const inky: Record<Lang, InkyCopy> = {
   es: {
     meta: {
       title: "INKY: asistente de IA para los DM de Instagram · MarketINK",
-      desc: "INKY responde los DM de tu negocio al instante, califica, cotiza con tus datos, pide el depósito y agenda en Google Calendar. 7 días gratis.",
+      desc: "INKY responde los DM de tu negocio al instante, califica, cotiza con tus datos, pide el depósito y agenda en Google Calendar. 7 días gratis; después, pago mensual.",
     },
     nav: { how: "Cómo funciona", who: "Para quién", case: "Caso real", pricing: "Precios", faq: "Preguntas" },
 
@@ -77,7 +80,7 @@ export const inky: Record<Lang, InkyCopy> = {
       sub: "INKY vive en el Instagram de tu negocio, y muy pronto en WhatsApp. Responde los DM al instante, califica, cotiza con tus datos, pide el depósito con tus QR de pago y agenda en tu Google Calendar. Cuando quieras tomar una conversación, lo pausas y respondes tú.",
       cta: "Conectar mi Instagram",
       talk: "Hablar con nosotros",
-      fine: "7 días gratis · No compartes tu contraseña",
+      fine: "7 días gratis con tarjeta · Después se cobra cada mes hasta que canceles · No compartes tu contraseña",
     },
 
     chat: {
@@ -198,8 +201,8 @@ export const inky: Record<Lang, InkyCopy> = {
     pricing: {
       tag: "Precios",
       title: "Un precio. Siete días para probarlo.",
-      sub: "Pagas por mes. Los primeros 7\u00a0días son gratis.",
-      trial: "7 días gratis",
+      sub: "Para empezar la prueba pones tu tarjeta, y ese día no se cobra nada. El día\u00a08 se hace el primer cobro y se renueva solo cada mes hasta que canceles. Si cancelas antes, no pagas.",
+      trial: "7 días gratis, luego cobro mensual",
       includesLabel: "Incluye",
       includes: [
         "Respuesta al instante en tus DM de Instagram",
@@ -209,6 +212,7 @@ export const inky: Record<Lang, InkyCopy> = {
         "Pausa por conversación para responder tú",
       ],
       soon: "WhatsApp llega pronto.",
+      legal: "Para cancelar, escribe a [hello@marketinkagency.com](mailto:hello@marketinkagency.com). Al contratar aceptas los [Términos](/es/legal/terminos), la [Política de privacidad](/es/legal/privacidad) y la [Política de reembolsos](/es/legal/reembolsos).",
       plans: [
         { id: "latam", region: "Latinoamérica", currency: "COP", amount: "299.000", per: "al mes" },
         { id: "us", region: "Estados Unidos y resto del mundo", currency: "US$", amount: "99", per: "al mes" },
@@ -241,7 +245,11 @@ export const inky: Record<Lang, InkyCopy> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "COP\u00a0299.000 al mes en Latinoamérica y US$99 al mes en Estados Unidos y el resto del mundo. Los primeros 7\u00a0días son gratis.",
+          a: "COP\u00a0299.000 al mes en Latinoamérica y US$99 al mes en Estados Unidos y el resto del mundo. Los primeros 7\u00a0días son gratis y piden tarjeta.",
+        },
+        {
+          q: "¿Qué pasa cuando termina la prueba?",
+          a: "El día\u00a08 se cobra el primer mes a la tarjeta que pusiste, y después se renueva solo cada mes. Para cancelar, escribe a [hello@marketinkagency.com](mailto:hello@marketinkagency.com). Si lo haces antes del día\u00a08 no se te cobra; si lo haces después, INKY sigue activo hasta que termine el mes pagado y ese mes no se devuelve.",
         },
         {
           q: "¿Qué pasa con los datos de mis clientes?",
@@ -257,7 +265,7 @@ export const inky: Record<Lang, InkyCopy> = {
     close: {
       tag: "Empieza",
       title: "Conéctalo hoy. Los primeros 7\u00a0días van por nuestra cuenta.",
-      body: "Conecta tu Instagram y deja que INKY conteste mientras tú trabajas. Si prefieres hablarlo antes, escríbenos por WhatsApp.",
+      body: "Conecta tu Instagram y deja que INKY conteste mientras tú trabajas. La prueba pide tarjeta y el primer cobro es el día\u00a08, si no cancelas antes. Si prefieres hablarlo antes, escríbenos por WhatsApp.",
     },
     footerHome: "Inicio",
   },
@@ -265,7 +273,7 @@ export const inky: Record<Lang, InkyCopy> = {
   en: {
     meta: {
       title: "INKY: AI assistant for Instagram DMs · MarketINK",
-      desc: "INKY answers your business's DMs instantly, qualifies, quotes with your own data, asks for the deposit and books in Google Calendar. 7 days free.",
+      desc: "INKY answers your business's DMs instantly, qualifies, quotes with your own data, asks for the deposit and books in Google Calendar. 7 days free, then monthly.",
     },
     nav: { how: "How it works", who: "Who it's for", case: "Real case", pricing: "Pricing", faq: "FAQ" },
 
@@ -276,7 +284,7 @@ export const inky: Record<Lang, InkyCopy> = {
       sub: "INKY lives in your business's Instagram, and soon in WhatsApp. It answers DMs instantly, qualifies, quotes with your own data, asks for the deposit with your payment QR codes and books in your Google Calendar. When you want to take over a conversation, you pause it and reply yourself.",
       cta: "Connect my Instagram",
       talk: "Talk to us",
-      fine: "7 days free · You never share your password",
+      fine: "7 days free with a card · Then billed monthly until you cancel · You never share your password",
     },
 
     chat: {
@@ -397,8 +405,8 @@ export const inky: Record<Lang, InkyCopy> = {
     pricing: {
       tag: "Pricing",
       title: "One price. Seven days to try it.",
-      sub: "Billed monthly. The first 7\u00a0days are free.",
-      trial: "7 days free",
+      sub: "You add your card to start the trial, and nothing is charged that day. The first charge is on day\u00a08, and it renews automatically every month until you cancel. Cancel before then and you pay nothing.",
+      trial: "7 days free, then billed monthly",
       includesLabel: "Includes",
       includes: [
         "Instant replies in your Instagram DMs",
@@ -408,6 +416,7 @@ export const inky: Record<Lang, InkyCopy> = {
         "Pause per conversation to reply yourself",
       ],
       soon: "WhatsApp is coming soon.",
+      legal: "To cancel, write to [hello@marketinkagency.com](mailto:hello@marketinkagency.com). By signing up you agree to the [Terms](/en/legal/terminos), the [Privacy Policy](/en/legal/privacidad) and the [Refund Policy](/en/legal/reembolsos).",
       plans: [
         { id: "us", region: "United States and worldwide", currency: "US$", amount: "99", per: "per month" },
         { id: "latam", region: "Latin America", currency: "COP", amount: "299,000", per: "per month" },
@@ -440,7 +449,11 @@ export const inky: Record<Lang, InkyCopy> = {
         },
         {
           q: "How much does it cost?",
-          a: "US$99 per month in the United States and worldwide, and COP\u00a0299,000 per month in Latin America. The first 7\u00a0days are free.",
+          a: "US$99 per month in the United States and worldwide, and COP\u00a0299,000 per month in Latin America. The first 7\u00a0days are free and require a card.",
+        },
+        {
+          q: "What happens when the trial ends?",
+          a: "On day\u00a08 the first month is charged to the card you added, and then it renews automatically every month. To cancel, write to [hello@marketinkagency.com](mailto:hello@marketinkagency.com). Do it before day\u00a08 and you're not charged; do it later and INKY stays active until the month you paid for ends, and that month isn't refunded.",
         },
         {
           q: "What happens to my clients' data?",
@@ -456,7 +469,7 @@ export const inky: Record<Lang, InkyCopy> = {
     close: {
       tag: "Start",
       title: "Connect it today. The first 7\u00a0days are on us.",
-      body: "Connect your Instagram and let INKY answer while you work. If you'd rather talk it through first, message us on WhatsApp.",
+      body: "Connect your Instagram and let INKY answer while you work. The trial asks for a card and the first charge is on day\u00a08, unless you cancel before. If you'd rather talk it through first, message us on WhatsApp.",
     },
     footerHome: "Home",
   },

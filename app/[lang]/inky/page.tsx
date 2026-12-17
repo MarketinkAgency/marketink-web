@@ -15,6 +15,7 @@ import Count from "@/components/Count";
 import StickyCta from "@/components/StickyCta";
 import Analytics from "@/components/Analytics";
 import Consent from "@/components/Consent";
+import CookieSettings from "@/components/CookieSettings";
 import Rich from "@/components/Rich";
 import InkyChat from "@/components/InkyChat";
 import InkyHats from "@/components/InkyHats";
@@ -332,6 +333,10 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
                 <p className="mt-7 text-[14px] font-semibold text-void/75">{t.pricing.soon}</p>
               </div>
             </div>
+
+            <p className="mt-10 max-w-[80ch] text-[13.5px] leading-relaxed text-void/75">
+              <Rich text={t.pricing.legal} link="text-void decoration-blood" />
+            </p>
           </div>
         </section>
 
@@ -429,6 +434,9 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <CookieSettings label={c.consent.change} />
+                </li>
               </ul>
               <p className="mt-8 text-[12px] leading-relaxed text-faint">
                 © {new Date().getFullYear()} {c.footer.built} · {c.footer.rights}

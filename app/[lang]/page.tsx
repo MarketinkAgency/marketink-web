@@ -13,6 +13,7 @@ import { legalNav, entity } from "@/lib/legal";
 import Nav from "@/components/Nav";
 import Glow from "@/components/Glow";
 import Consent from "@/components/Consent";
+import CookieSettings from "@/components/CookieSettings";
 import Funnel from "@/components/Funnel";
 import Banda from "@/components/Banda";
 import Jsonld from "@/components/Jsonld";
@@ -706,7 +707,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
 
             <div className="xl:pt-2">
-              <BookCall url={site.call} lang={lang} labels={{ loading: t.book.loading, fallback: t.book.fallback }} />
+              <BookCall
+                url={site.call}
+                lang={lang}
+                labels={{ loading: t.book.loading, fallback: t.book.fallback, ask: t.book.ask, show: t.book.show }}
+              />
             </div>
           </div>
         </section>
@@ -766,6 +771,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <CookieSettings label={t.consent.change} />
+                </li>
               </ul>
               <p className="mt-8 text-[12px] leading-relaxed text-faint">
                 © {new Date().getFullYear()} {t.footer.built} · {t.footer.rights}

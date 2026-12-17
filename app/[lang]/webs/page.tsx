@@ -13,6 +13,7 @@ import Banda from "@/components/Banda";
 import StickyCta from "@/components/StickyCta";
 import Analytics from "@/components/Analytics";
 import Consent from "@/components/Consent";
+import CookieSettings from "@/components/CookieSettings";
 
 /**
  * SITIOS PARA TATUADORES — la página que vende el producto
@@ -509,6 +510,9 @@ availability: "https://schema.org/InStock",
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettings label={c.consent.change} />
+              </li>
             </ul>
             <p className="mt-8 text-[12px] leading-relaxed text-faint">
               © {new Date().getFullYear()} {c.footer.built} · {c.footer.rights}

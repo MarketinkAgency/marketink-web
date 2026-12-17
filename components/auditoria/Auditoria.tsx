@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { copy, site } from "@/lib/copy";
 import { plan } from "@/lib/plan";
-import { entity } from "@/lib/legal";
+import { entity, legalNav, payNote } from "@/lib/legal";
 import {
   BENCHMARK,
   BOOST_VS,
@@ -20,6 +20,7 @@ import Retorno from "./Retorno";
 import AuditExpiry from "@/components/AuditExpiry";
 import CuposChip from "@/components/CuposChip";
 import CopyText from "@/components/CopyText";
+import Rich from "@/components/Rich";
 import "./auditoria.css";
 
 /**
@@ -414,6 +415,11 @@ export default function Auditoria({ a }: { a: Datos }) {
                   </a>
                   <CuposChip label="spots left this month" label1="spot left this month" />
                 </div>
+                {plan.url && (
+                  <p className="mt-5 max-w-[60ch] text-[13px] leading-relaxed text-muted">
+                    <Rich text={payNote.en.before} link="text-void decoration-blood" />
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -613,6 +619,11 @@ export default function Auditoria({ a }: { a: Datos }) {
               Questions first? DM us
             </a>
           </div>
+          {plan.url && (
+            <p className="mx-auto mt-7 max-w-[62ch] text-[13.5px] leading-relaxed text-white">
+              <Rich text={payNote.en.before} link="text-white decoration-white/70 hover:decoration-white" />
+            </p>
+          )}
           <p className="mt-8 text-[12px] font-bold uppercase tracking-[0.14em] text-white">
             This audit expires {fechaExp} · Secure checkout by Stripe
           </p>
@@ -623,6 +634,15 @@ export default function Auditoria({ a }: { a: Datos }) {
         <span>
           {entity.legal} · {entity.email}
         </span>
+        <ul className="flex flex-wrap gap-x-6">
+          {legalNav.en.map((n) => (
+            <li key={n.slug}>
+              <Link href={`/en/legal/${n.slug}`} className="inline-block py-2 text-muted transition hover:text-bone">
+                {n.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <span>Private audit for {a.handle}. Not indexed.</span>
       </footer>
     </main>

@@ -4,6 +4,8 @@ import { isLang, LOCALES, copy } from "@/lib/copy";
 import { legal, legalNav, LEGAL_SLUGS, type LegalSlug, type Para } from "@/lib/legal";
 import type { Metadata } from "next";
 import Rich from "@/components/Rich";
+import Consent from "@/components/Consent";
+import CookieSettings from "@/components/CookieSettings";
 
 const paraText = (x: Para) => (typeof x === "string" ? x : x.text);
 const paraLang = (x: Para) => (typeof x === "string" ? undefined : x.lang);
@@ -50,6 +52,7 @@ export default async function LegalPage({
 
   return (
     <div className="relative z-10 min-h-svh">
+      <Consent lang={lang} t={t.consent} auto={false} />
       {/* barra */}
       <div className="border-b border-white/[0.07] px-6 py-5">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-6">
@@ -120,6 +123,9 @@ export default async function LegalPage({
           </div>
 
           <div className="mt-16 border-t border-white/[0.07] pt-8">
+            <p className="mb-4">
+              <CookieSettings label={t.consent.change} />
+            </p>
             <p className="text-[13.5px] text-faint">
               © {new Date().getFullYear()} Roca Digital LLC. {t.footer.rights}
             </p>

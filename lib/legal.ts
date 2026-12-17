@@ -4,9 +4,13 @@ import type { Lang } from "@/lib/copy";
  * Documentos legales de MarketINK.
  *
  * Vienen de las páginas que ya existían en Shopify, reescritos para la
- * etapa nueva: agencia mundial, sin precios publicados, con las cifras
- * del caso real cubiertas por un descargo explícito y sin Shopify entre
- * los proveedores.
+ * etapa nueva: agencia mundial, con las cifras del caso real cubiertas
+ * por un descargo explícito y sin Shopify entre los proveedores.
+ *
+ * Cada línea describe lo que pasa hoy en el código (revisado el 17-dic-2026:
+ * esta web, INKY y el CRM). Si cambia un proveedor, lo que se guarda o cómo
+ * se cobra, se cambia aquí y se actualiza `reviewed`. El portal de clientes
+ * tiene sus propios textos en marketink.app/portal/privacy y /terms.
  *
  * NO es asesoría legal. Antes de publicar conviene que un abogado en
  * Wyoming lo revise, sobre todo el punto de «sin reembolsos» frente a
@@ -39,13 +43,15 @@ export const entity = {
   email: "hello@marketinkagency.com",
   law: { es: "Estado de Wyoming, Estados Unidos", en: "State of Wyoming, United States" },
   updated: { es: "3 de agosto de 2026", en: "August 3, 2026" },
+  /** Términos, privacidad y reembolsos. Al publicar, poner la fecha de ese día. */
+  reviewed: { es: "17 de diciembre de 2026", en: "December 17, 2026" },
 };
 
 const ES: Record<LegalSlug, Doc> = {
   terminos: {
     slug: "terminos",
     title: "Términos del servicio",
-    updated: entity.updated.es,
+    updated: entity.reviewed.es,
     intro: `MarketINK Agency es operada por ${entity.legal}, con domicilio en ${entity.address}. Al contratar cualquier servicio de MarketINK aceptas estos términos.`,
     sections: [
       {
@@ -60,7 +66,7 @@ const ES: Record<LegalSlug, Doc> = {
         h: "2. Alcance y precios",
         p: [
           "MarketINK opera con clientes en cualquier país. El alcance, la duración, la moneda y el precio de cada colaboración se acuerdan de forma individual por escrito antes de comenzar, tras una llamada de diagnóstico.",
-          "Esta web no publica precios. Ninguna cifra mostrada en el sitio constituye una oferta vinculante.",
+          "Los precios de INKY y de las webs para tatuadores están publicados en sus páginas. Si contratas en línea, el importe que vale es el que Stripe te muestra antes de confirmar el pago.",
         ],
       },
       {
@@ -85,10 +91,31 @@ const ES: Record<LegalSlug, Doc> = {
         ],
       },
       {
+        h: "5 bis. INKY: prueba gratis, cobro y cancelación",
+        p: [
+          "INKY es una suscripción mensual aparte de los demás servicios de MarketINK.",
+          "La prueba gratis dura 7 días. Para empezarla pones tu tarjeta en Stripe, y ese día no se cobra nada.",
+          "Si no cancelas, el día 8 se hace el primer cobro, por el precio del plan que elegiste. Después se renueva solo cada mes hasta que canceles.",
+          "Para cancelar, escribe a " + entity.email + ". Si lo haces antes del día 8, no se te cobra. Si lo haces después, INKY sigue activo hasta que termine el mes pagado, y ese mes no se devuelve.",
+          "Cada plan cubre un número máximo de clientes atendidos al mes, que ves al elegirlo. Al llegar a ese límite, INKY puede dejar de responder hasta que lo amplíes.",
+        ],
+      },
+      {
         h: "6. Sin garantía de resultados",
         p: [
           "MarketINK no garantiza reservas, oportunidades, ingresos, tasas de conversión ni retorno de la inversión.",
           "Los resultados de marketing dependen de factores fuera del control de MarketINK, entre ellos la ciudad, el estilo, los precios, el portafolio, la disponibilidad de agenda, la capacidad de respuesta del cliente, el presupuesto publicitario y las políticas de las plataformas.",
+        ],
+      },
+      {
+        h: "6 bis. INKY: qué hace la IA y sus límites",
+        ul: [
+          "INKY es inteligencia artificial, no una persona. Puede equivocarse u omitir algo.",
+          "Responde con los datos que le da el negocio. El negocio debe mantenerlos al día, revisar las conversaciones y confirmar precios y citas. Puede pausar a INKY y responder a mano.",
+          "El negocio responde ante sus clientes por lo que ofrece, por tener permiso para tratar sus datos y por avisarles de que los atiende un asistente de IA cuando la ley lo pida.",
+          "Los depósitos se pagan al negocio, no a MarketINK.",
+          "INKY no da consejo médico ni legal y no es un servicio de emergencias. Si alguien está en peligro, hay que llamar al número de emergencias de su país.",
+          "INKY depende de Instagram, WhatsApp, Google y los proveedores de IA. Puede haber interrupciones.",
         ],
       },
       {
@@ -157,12 +184,15 @@ const ES: Record<LegalSlug, Doc> = {
   privacidad: {
     slug: "privacidad",
     title: "Política de privacidad",
-    updated: "23 de noviembre de 2026",
+    updated: entity.reviewed.es,
     intro: `Esta política explica qué datos trata ${entity.legal} (MarketINK Agency) y con qué finalidad. Aplica a visitantes de la web, clientes, prospectos y personas que interactúan con nuestros formularios, campañas o herramientas.`,
     sections: [
       {
         h: "1. Responsable",
-        p: [`${entity.legal}, ${entity.address}. Contacto: ${entity.email}.`],
+        p: [
+          `${entity.legal}, ${entity.address}. Contacto: ${entity.email}.`,
+          "Esta política cubre esta web, INKY y marketink.app, nuestro sistema interno de clientes y prospectos. El portal de clientes tiene la suya: [marketink.app/portal/privacy](https://marketink.app/portal/privacy).",
+        ],
       },
       {
         h: "2. Datos que recogemos",
@@ -170,7 +200,9 @@ const ES: Record<LegalSlug, Doc> = {
           "Datos que nos facilitas: nombre, correo, nombre del negocio, usuario de Instagram, teléfono y datos de facturación.",
           "Datos de campañas: nombre y datos de contacto de las personas que responden a los anuncios.",
           "Datos técnicos automáticos: dirección IP, tipo de dispositivo, navegador, páginas visitadas y URL de procedencia.",
-          "Contenido de conversaciones gestionadas por nosotros o por INKY en los canales que el cliente autorice.",
+          "Datos de la llamada que agendas: nombre, correo, fecha, hora y lo que escribas en el calendario.",
+          "Datos públicos de tatuadores y estudios: nombre, ciudad, usuario de Instagram, web, ficha de Google Maps, idioma probable y lo que su perfil muestra en público. Los usamos para contactarlos y para preparar auditorías.",
+          "Contenido de conversaciones gestionadas por nosotros o por INKY en los canales que el cliente autorice, incluidas las fotos que se envían.",
         ],
       },
       {
@@ -178,7 +210,7 @@ const ES: Record<LegalSlug, Doc> = {
         ul: [
           "Prestar el servicio contratado y configurar el CRM.",
           "Agendar y gestionar llamadas y citas.",
-          "Responder consultas y hacer seguimiento comercial.",
+          "Responder consultas, contactar a prospectos, preparar auditorías y hacer seguimiento comercial.",
           "Medir y optimizar campañas publicitarias.",
           "Procesar pagos y cumplir obligaciones contables.",
         ],
@@ -190,14 +222,16 @@ const ES: Record<LegalSlug, Doc> = {
       {
         h: "5. Cookies y medición",
         p: [
-          "Este sitio puede usar herramientas de medición para entender qué campañas generan consultas reales. En concreto: Meta Pixel, Google Analytics 4 y Google Tag Manager.",
-          "Ninguna de estas herramientas se carga hasta que aceptas expresamente. Al entrar por primera vez verás un aviso con dos opciones: aceptar la medición o quedarte solo con lo estrictamente necesario para que la web funcione. Si eliges lo segundo, no se carga ningún script de terceros ni se escribe ninguna cookie de seguimiento.",
-          "Puedes cambiar de opinión en cualquier momento borrando los datos del sitio desde tu navegador: volverá a preguntarte.",
+          "Este sitio puede usar herramientas de medición para entender qué campañas generan consultas reales, y el calendario de Calendly para agendar llamadas. Todas pueden usar sus propias cookies.",
+          "Nada de eso se carga hasta que aceptas. Al entrar por primera vez verás un aviso con dos opciones: aceptar, o quedarte solo con lo estrictamente necesario para que la web funcione. Si eliges lo segundo, el calendario se carga únicamente si pulsas el botón para verlo.",
+          "Puedes cambiar de opinión cuando quieras con «Cambiar cookies», al pie de la página. Si dejas de aceptar, borramos las cookies de medición de este sitio. Las que Calendly, Meta o Google hayan guardado en sus propios dominios se borran desde tu navegador.",
+          "Tu elección se guarda en tu navegador, no en una cookie.",
         ],
         ul: [
           "Meta Pixel — mide qué anuncios de Instagram y Facebook terminan en una consulta, y permite mostrar anuncios a quien ya visitó la web.",
           "Google Analytics 4 — mide páginas vistas, procedencia del tráfico y comportamiento agregado. Con anonimización de IP activada.",
-          "Google Tag Manager — solo gestiona los dos anteriores; por sí mismo no recoge nada.",
+          "Google Tag Manager — el servicio de Google desde el que se carga Google Analytics.",
+          "Calendly — muestra el calendario y recibe los datos que escribas al agendar.",
         ],
       },
       {
@@ -212,13 +246,13 @@ const ES: Record<LegalSlug, Doc> = {
         ul: [
           "Stripe — cobros y facturación.",
           "Calendly — agendamiento de llamadas.",
-          "Zoho CRM — gestión de oportunidades.",
-          "Meta Platforms — publicidad y mensajería de Instagram.",
-          "Google — analítica y etiquetado.",
-          "Vercel — alojamiento del sitio web.",
-          "OpenAI — procesamiento de texto en las funciones de INKY.",
-          "Anthropic (Claude) — procesamiento de texto para INKY.",
-          "Google Calendar — agenda de los negocios que lo conectan.",
+          "Supabase — base de datos de marketink.app y de INKY: prospectos, clientes, citas y conversaciones.",
+          "Vercel — alojamiento de esta web, de marketink.app y de INKY.",
+          "Meta Platforms — publicidad, y mensajería de Instagram y WhatsApp.",
+          "Google — nuestro correo, analítica, Google Maps para encontrar estudios, y Google Calendar de los negocios que lo conectan a INKY.",
+          "Anthropic (Claude) — IA de INKY: procesa el texto y las fotos de las conversaciones. También redacta borradores de nuestros primeros mensajes a prospectos.",
+          "OpenAI — IA de respaldo de INKY, con los mismos datos, cuando Claude no responde.",
+          "Resend — envío de correos automáticos.",
         ],
         p: ["Cada proveedor trata los datos conforme a sus propias políticas."],
       },
@@ -233,8 +267,10 @@ const ES: Record<LegalSlug, Doc> = {
         ul: [
           "Registros de facturación: hasta 7 años, por obligación contable.",
           "Datos de marketing: hasta que retires el consentimiento o te des de baja.",
-          "Oportunidades en CRM: mientras sea razonablemente necesario para la relación comercial.",
+          "Prospectos, clientes y citas en marketink.app: mientras sea razonablemente necesario para la relación comercial.",
+          "Mensajes, fotos y citas de INKY: hoy no se borran solos. Se guardan mientras el negocio use INKY y después, hasta que el negocio o la persona que escribió pida borrarlos.",
         ],
+        p: ["Puedes pedir que los borremos antes, como se explica en las secciones 9 y 10."],
       },
       {
         h: "9. Tus derechos",
@@ -260,12 +296,15 @@ const ES: Record<LegalSlug, Doc> = {
           "INKY es el asistente de IA de MarketINK. Atiende, a nombre de los negocios que lo conectan, los mensajes que esos negocios reciben por Instagram y WhatsApp. Para hacerlo procesa estos datos:",
         ],
         ul: [
-          "Los mensajes de Instagram y WhatsApp que reciben los negocios conectados.",
+          "Los mensajes de Instagram y WhatsApp que reciben los negocios conectados, y las fotos que llegan en ellos. INKY no escucha notas de voz.",
           "El nombre y el usuario del perfil de quien escribe.",
           "Si el negocio conecta Google Calendar, los eventos de su calendario, para ver qué horarios están ocupados y crear citas.",
         ],
         p: [
-          "INKY usa estos datos solo para responder, calificar y agendar a nombre del negocio.",
+          "INKY usa estos datos solo para responder, calificar y agendar a nombre del negocio. El negocio puede ver las conversaciones, y nuestro equipo también, para dar soporte y corregir errores.",
+          "Para preparar cada respuesta, el texto de la conversación y las fotos se envían a Claude, de Anthropic. Si Claude no responde, pueden enviarse a OpenAI. La IA puede equivocarse: si algo no cuadra, pide hablar con una persona del negocio.",
+          "MarketINK también usa INKY en sus propios mensajes: si nos escribes por Instagram o WhatsApp, puede responderte este asistente de IA.",
+          "Si escribiste a un negocio que usa INKY, puedes pedirnos a nosotros o a ese negocio que se borren tus mensajes.",
           "Para pedir la eliminación de tus datos de INKY, entra en [https://inky.marketink.app/data-deletion](https://inky.marketink.app/data-deletion). También puedes escribirnos como se indica en la sección 10.",
           {
             lang: "en",
@@ -287,7 +326,7 @@ const ES: Record<LegalSlug, Doc> = {
   reembolsos: {
     slug: "reembolsos",
     title: "Política de reembolsos",
-    updated: entity.updated.es,
+    updated: entity.reviewed.es,
     intro: `MarketINK Agency, operada por ${entity.legal}, presta exclusivamente servicios digitales y profesionales. No comercializa productos físicos ni realiza envíos.`,
     sections: [
       {
@@ -307,6 +346,7 @@ const ES: Record<LegalSlug, Doc> = {
         p: [
           "Las suscripciones se renuevan automáticamente. La cancelación detiene los cobros futuros pero no genera reembolsos, créditos ni prorrateos del periodo ya facturado.",
           "Para cancelar, escribe a " + entity.email + " antes de la siguiente fecha de facturación.",
+          "INKY empieza con 7 días gratis. Si cancelas antes del día 8, no se te cobra nada.",
         ],
       },
       {
@@ -415,7 +455,7 @@ const EN: Record<LegalSlug, Doc> = {
   terminos: {
     slug: "terminos",
     title: "Terms of Service",
-    updated: entity.updated.en,
+    updated: entity.reviewed.en,
     intro: `MarketINK Agency is operated by ${entity.legal}, located at ${entity.address}. By engaging any MarketINK service you agree to these terms.`,
     sections: [
       {
@@ -430,7 +470,7 @@ const EN: Record<LegalSlug, Doc> = {
         h: "2. Scope and pricing",
         p: [
           "MarketINK works with clients in any country. Scope, duration, currency and price are agreed individually and in writing before work begins, following a diagnostic call.",
-          "This website does not publish prices. No figure shown on this site constitutes a binding offer.",
+          "Prices for INKY and for tattoo artist websites are published on their own pages. If you sign up online, the amount that applies is the one Stripe shows you before you confirm the payment.",
         ],
       },
       {
@@ -455,10 +495,31 @@ const EN: Record<LegalSlug, Doc> = {
         ],
       },
       {
+        h: "5b. INKY: free trial, billing and cancellation",
+        p: [
+          "INKY is a monthly subscription, separate from MarketINK's other services.",
+          "The free trial lasts 7 days. To start it you add your card in Stripe, and nothing is charged that day.",
+          "If you don't cancel, the first charge is made on day 8, at the price of the plan you chose. After that it renews automatically every month until you cancel.",
+          "To cancel, write to " + entity.email + ". If you do it before day 8, you are not charged. If you do it later, INKY stays active until the month you paid for ends, and that month is not refunded.",
+          "Each plan covers a maximum number of customers served per month, shown when you choose it. Once you reach that limit, INKY may stop replying until you raise it.",
+        ],
+      },
+      {
         h: "6. No guarantee of results",
         p: [
           "MarketINK does not guarantee bookings, leads, revenue, conversion rates or return on investment.",
           "Marketing outcomes depend on factors outside MarketINK's control, including city, style, pricing, portfolio, calendar availability, client responsiveness, advertising budget and platform policies.",
+        ],
+      },
+      {
+        h: "6b. INKY: what the AI does and its limits",
+        ul: [
+          "INKY is artificial intelligence, not a person. It can make mistakes or leave something out.",
+          "It replies with the information the business gives it. The business must keep that information current, review the conversations and confirm prices and appointments. It can pause INKY and reply by hand.",
+          "The business is responsible to its own customers for what it offers, for having permission to process their data and for telling them that an AI assistant is replying where the law requires it.",
+          "Deposits are paid to the business, not to MarketINK.",
+          "INKY gives no medical or legal advice and is not an emergency service. If someone is in danger, call the emergency number in their country.",
+          "INKY depends on Instagram, WhatsApp, Google and the AI providers. There can be outages.",
         ],
       },
       {
@@ -527,17 +588,25 @@ const EN: Record<LegalSlug, Doc> = {
   privacidad: {
     slug: "privacidad",
     title: "Privacy Policy",
-    updated: "November 23, 2026",
+    updated: entity.reviewed.en,
     intro: `This policy explains what data ${entity.legal} (MarketINK Agency) processes and why. It applies to website visitors, clients, prospects and anyone interacting with our forms, campaigns or tools.`,
     sections: [
-      { h: "1. Controller", p: [`${entity.legal}, ${entity.address}. Contact: ${entity.email}.`] },
+      {
+        h: "1. Controller",
+        p: [
+          `${entity.legal}, ${entity.address}. Contact: ${entity.email}.`,
+          "This policy covers this website, INKY and marketink.app, our internal system for clients and prospects. The client portal has its own: [marketink.app/portal/privacy](https://marketink.app/portal/privacy).",
+        ],
+      },
       {
         h: "2. Data we collect",
         ul: [
           "Data you provide: name, email, business name, Instagram handle, phone and billing details.",
           "Campaign data: name and contact details of people who respond to ads.",
           "Automatic technical data: IP address, device type, browser, pages visited and referring URLs.",
-          "Content of conversations handled by us or by INKY on the channels the client authorizes.",
+          "Details of the call you book: name, email, date, time and whatever you write in the calendar.",
+          "Public data about tattoo artists and studios: name, city, Instagram handle, website, Google Maps listing, likely language and what their profile shows publicly. We use it to contact them and to prepare audits.",
+          "Content of conversations handled by us or by INKY on the channels the client authorizes, including the photos people send.",
         ],
       },
       {
@@ -545,7 +614,7 @@ const EN: Record<LegalSlug, Doc> = {
         ul: [
           "Deliver the contracted service and configure the CRM.",
           "Schedule and manage calls and appointments.",
-          "Answer inquiries and follow up commercially.",
+          "Answer inquiries, contact prospects, prepare audits and follow up commercially.",
           "Measure and optimize advertising campaigns.",
           "Process payments and meet accounting obligations.",
         ],
@@ -554,14 +623,16 @@ const EN: Record<LegalSlug, Doc> = {
       {
         h: "5. Cookies and measurement",
         p: [
-          "This site may use measurement tools to understand which campaigns generate real inquiries. Specifically: Meta Pixel, Google Analytics 4 and Google Tag Manager.",
-          "None of these tools load until you expressly accept. On your first visit you'll see a notice with two options: accept measurement, or keep only what is strictly necessary for the site to work. If you choose the latter, no third-party script is loaded and no tracking cookie is written.",
-          "You can change your mind at any time by clearing this site's data in your browser: it will ask you again.",
+          "This site may use measurement tools to understand which campaigns generate real inquiries, and the Calendly calendar to book calls. All of them may use their own cookies.",
+          "None of that loads until you accept. On your first visit you'll see a notice with two options: accept, or keep only what is strictly necessary for the site to work. If you choose the latter, the calendar loads only if you press the button to see it.",
+          "You can change your mind at any time with “Cookie settings”, at the bottom of the page. If you stop accepting, we delete this site's measurement cookies. Any that Calendly, Meta or Google stored on their own domains have to be deleted from your browser.",
+          "Your choice is stored in your browser, not in a cookie.",
         ],
         ul: [
           "Meta Pixel — measures which Instagram and Facebook ads end in an inquiry, and allows showing ads to people who already visited the site.",
           "Google Analytics 4 — measures page views, traffic sources and aggregate behaviour. With IP anonymization enabled.",
-          "Google Tag Manager — only manages the two above; on its own it collects nothing.",
+          "Google Tag Manager — the Google service that Google Analytics is loaded from.",
+          "Calendly — shows the calendar and receives the details you enter when booking.",
         ],
       },
       {
@@ -576,13 +647,13 @@ const EN: Record<LegalSlug, Doc> = {
         ul: [
           "Stripe — payments and billing.",
           "Calendly — call scheduling.",
-          "Zoho CRM — opportunity management.",
-          "Meta Platforms — advertising and Instagram messaging.",
-          "Google — analytics and tagging.",
-          "Vercel — website hosting.",
-          "OpenAI — text processing for INKY features.",
-          "Anthropic (Claude) — text processing for INKY.",
-          "Google Calendar — scheduling for the businesses that connect it.",
+          "Supabase — database for marketink.app and INKY: prospects, clients, appointments and conversations.",
+          "Vercel — hosting for this website, marketink.app and INKY.",
+          "Meta Platforms — advertising, and Instagram and WhatsApp messaging.",
+          "Google — our email, analytics, Google Maps to find studios, and Google Calendar for the businesses that connect it to INKY.",
+          "Anthropic (Claude) — INKY's AI: it processes the text and photos in conversations. It also drafts our first messages to prospects.",
+          "OpenAI — INKY's backup AI, with the same data, when Claude doesn't respond.",
+          "Resend — sending automatic emails.",
         ],
         p: ["Each processor handles data under its own policies."],
       },
@@ -597,8 +668,10 @@ const EN: Record<LegalSlug, Doc> = {
         ul: [
           "Billing records: up to 7 years, for accounting compliance.",
           "Marketing data: until you withdraw consent or unsubscribe.",
-          "CRM leads: as long as reasonably necessary for the commercial relationship.",
+          "Prospects, clients and appointments in marketink.app: as long as reasonably necessary for the commercial relationship.",
+          "INKY messages, photos and appointments: today they are not deleted automatically. They are kept while the business uses INKY and afterwards, until the business or the person who wrote asks for deletion.",
         ],
+        p: ["You can ask us to delete them sooner, as explained in sections 9 and 10."],
       },
       {
         h: "9. Your rights",
@@ -624,12 +697,15 @@ const EN: Record<LegalSlug, Doc> = {
           "INKY is MarketINK's AI assistant. On behalf of the businesses that connect it, it handles the messages those businesses receive on Instagram and WhatsApp. To do so, it processes this data:",
         ],
         ul: [
-          "Instagram and WhatsApp messages received by connected businesses.",
+          "Instagram and WhatsApp messages received by connected businesses, and the photos in them. INKY does not listen to voice notes.",
           "The profile name and username of the person writing.",
           "If the business connects Google Calendar, its calendar events, to see which times are busy and to create appointments.",
         ],
         p: [
-          "INKY uses this data only to reply, qualify and book appointments on the business's behalf.",
+          "INKY uses this data only to reply, qualify and book appointments on the business's behalf. The business can see the conversations, and so can our team, to give support and correct mistakes.",
+          "To prepare each reply, the text of the conversation and the photos are sent to Claude, by Anthropic. If Claude doesn't respond, they may be sent to OpenAI. The AI can be wrong: if something doesn't add up, ask to speak with a person at the business.",
+          "MarketINK also uses INKY in its own messages: if you write to us on Instagram or WhatsApp, this AI assistant may reply.",
+          "If you wrote to a business that uses INKY, you can ask us or that business to delete your messages.",
           "To request deletion of your INKY data, go to [https://inky.marketink.app/data-deletion](https://inky.marketink.app/data-deletion). You can also write to us as described in section 10.",
           "INKY's use and transfer of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
         ],
@@ -642,7 +718,7 @@ const EN: Record<LegalSlug, Doc> = {
   reembolsos: {
     slug: "reembolsos",
     title: "Refund Policy",
-    updated: entity.updated.en,
+    updated: entity.reviewed.en,
     intro: `MarketINK Agency, operated by ${entity.legal}, provides digital and professional services only. It does not sell physical products and does not ship goods.`,
     sections: [
       {
@@ -662,6 +738,7 @@ const EN: Record<LegalSlug, Doc> = {
         p: [
           "Subscriptions renew automatically. Cancellation stops future charges but does not produce refunds, credits or prorations of a period already billed.",
           "To cancel, email " + entity.email + " before the next billing date.",
+          "INKY starts with 7 free days. If you cancel before day 8, you are not charged.",
         ],
       },
       {
@@ -778,4 +855,20 @@ export const legalNav: Record<Lang, { slug: LegalSlug; label: string }[]> = {
     { slug: "aviso-legal", label: "Legal notice" },
     { slug: "contacto", label: "Contact" },
   ],
+};
+
+/** Lo que se lee junto a un botón de pago del plan mensual (auditorías) y después de pagar (/welcome). */
+export const payNote: Record<Lang, { before: string; after: string }> = {
+  es: {
+    before:
+      "Plan mensual: se renueva solo hasta que canceles. Stripe te muestra el precio antes de pagar. Al empezar aceptas los [Términos](/es/legal/terminos), la [Política de privacidad](/es/legal/privacidad) y la [Política de reembolsos](/es/legal/reembolsos).",
+    after:
+      "Tu plan se renueva cada mes hasta que canceles. Las condiciones están en los [Términos](/es/legal/terminos), la [Política de privacidad](/es/legal/privacidad) y la [Política de reembolsos](/es/legal/reembolsos).",
+  },
+  en: {
+    before:
+      "Monthly plan: it renews automatically until you cancel. Stripe shows you the price before you pay. By starting you agree to the [Terms](/en/legal/terminos), the [Privacy Policy](/en/legal/privacidad) and the [Refund Policy](/en/legal/reembolsos).",
+    after:
+      "Your plan renews every month until you cancel. The conditions are in the [Terms](/en/legal/terminos), the [Privacy Policy](/en/legal/privacidad) and the [Refund Policy](/en/legal/reembolsos).",
+  },
 };

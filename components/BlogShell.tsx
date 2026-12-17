@@ -10,6 +10,7 @@ import Nav from "@/components/Nav";
 import StickyCta from "@/components/StickyCta";
 import Analytics from "@/components/Analytics";
 import Consent from "@/components/Consent";
+import CookieSettings from "@/components/CookieSettings";
 
 /**
  * El armazón que comparten el índice del blog y cada artículo: la
@@ -126,6 +127,9 @@ export default function BlogShell({ lang, children }: { lang: Lang; children: Re
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettings label={c.consent.change} />
+              </li>
             </ul>
             <p className="mt-8 text-[12px] leading-relaxed text-faint">
               © {new Date().getFullYear()} {c.footer.built} · {c.footer.rights}
