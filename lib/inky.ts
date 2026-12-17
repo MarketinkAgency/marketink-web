@@ -214,7 +214,7 @@ export const inky: Record<Lang, InkyCopy> = {
       soon: "WhatsApp llega pronto.",
       legal: "Para cancelar, escribe a [hello@marketinkagency.com](mailto:hello@marketinkagency.com). Al contratar aceptas los [Términos](/es/legal/terminos), la [Política de privacidad](/es/legal/privacidad) y la [Política de reembolsos](/es/legal/reembolsos).",
       plans: [
-        { id: "latam", region: "Latinoamérica", currency: "COP", amount: "299.000", per: "al mes" },
+        { id: "latam", region: "Latinoamérica", currency: "COP", amount: "359.000", per: "al mes" },
         { id: "us", region: "Estados Unidos y resto del mundo", currency: "US$", amount: "99", per: "al mes" },
       ],
     },
@@ -245,7 +245,7 @@ export const inky: Record<Lang, InkyCopy> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "COP\u00a0299.000 al mes en Latinoamérica y US$99 al mes en Estados Unidos y el resto del mundo. Los primeros 7\u00a0días son gratis y piden tarjeta.",
+          a: "COP\u00a0359.000 al mes en Latinoamérica y US$99 al mes en Estados Unidos y el resto del mundo. Los primeros 7\u00a0días son gratis y piden tarjeta.",
         },
         {
           q: "¿Qué pasa cuando termina la prueba?",
@@ -419,7 +419,7 @@ export const inky: Record<Lang, InkyCopy> = {
       legal: "To cancel, write to [hello@marketinkagency.com](mailto:hello@marketinkagency.com). By signing up you agree to the [Terms](/en/legal/terminos), the [Privacy Policy](/en/legal/privacidad) and the [Refund Policy](/en/legal/reembolsos).",
       plans: [
         { id: "us", region: "United States and worldwide", currency: "US$", amount: "99", per: "per month" },
-        { id: "latam", region: "Latin America", currency: "COP", amount: "299,000", per: "per month" },
+        { id: "latam", region: "Latin America", currency: "COP", amount: "359,000", per: "per month" },
       ],
     },
 
@@ -449,7 +449,7 @@ export const inky: Record<Lang, InkyCopy> = {
         },
         {
           q: "How much does it cost?",
-          a: "US$99 per month in the United States and worldwide, and COP\u00a0299,000 per month in Latin America. The first 7\u00a0days are free and require a card.",
+          a: "US$99 per month in the United States and worldwide, and COP\u00a0359,000 per month in Latin America. The first 7\u00a0days are free and require a card.",
         },
         {
           q: "What happens when the trial ends?",

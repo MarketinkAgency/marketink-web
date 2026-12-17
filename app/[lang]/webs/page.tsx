@@ -134,7 +134,7 @@ availability: "https://schema.org/InStock",
       <Glow />
       <Analytics />
       <Consent lang={lang} t={c.consent} />
-      <StickyCta href="#planes" label={t.hero.cta} lang={lang} spotsLabels={c.book} />
+      <StickyCta href="#planes" label={t.hero.cta} />
 
       <div className="relative z-10">
         <Nav
@@ -345,7 +345,7 @@ availability: "https://schema.org/InStock",
           </div>
         </section>
 
-        <Banda line={t.problema.cierre} cta={t.hero.alt} href={site.call} lang={lang} />
+        <Banda line={t.problema.cierre} cta={t.hero.alt} href={site.call} />
 
         {/* ───────── 04 · CÓMO FUNCIONA ───────── */}
         <section id="pasos" className="sec scroll-mt-24 overflow-hidden px-6 py-16 sm:py-32">

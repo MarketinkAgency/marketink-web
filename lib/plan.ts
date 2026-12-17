@@ -1,8 +1,8 @@
 /**
  * EL ENLACE DE PAGO
  *
- * Sale de una variable de entorno y no del código por la misma razón que
- * los cupos: se cambia desde el panel de Vercel en cuarenta segundos, sin
+ * Sale de una variable de entorno y no del código por una razón:
+ * se cambia desde el panel de Vercel en cuarenta segundos, sin
  * tocar un archivo ni esperar a nadie. Y si un día hay que apagarlo —una
  * subida de precio, un plan que se retira— se borra la variable y el
  * botón desaparece solo de todas las auditorías a la vez.

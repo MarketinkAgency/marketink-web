@@ -8,7 +8,6 @@ import StickyCta from "@/components/StickyCta";
 import Split from "@/components/Split";
 import Count from "@/components/Count";
 import BookCall from "@/components/BookCall";
-import Spots from "@/components/Spots";
 import { legalNav, entity } from "@/lib/legal";
 import Nav from "@/components/Nav";
 import Glow from "@/components/Glow";
@@ -121,7 +120,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Glow />
       <Analytics />
       <Consent lang={lang} t={t.consent} />
-      <StickyCta href="#book" label={t.sticky} lang={lang} spotsLabels={t.book} />
+      <StickyCta href="#book" label={t.sticky} />
 
       <div className="relative z-10">
         {/* ───────── NAV ───────── */}
@@ -408,7 +407,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* ───────── BANDA — justo después de la cifra que pierde ───────── */}
-        <Banda line={t.bandas[0].line} cta={t.bandas[0].cta} href="#book" lang={lang} spotsLabels={t.book} />
+        <Banda line={t.bandas[0].line} cta={t.bandas[0].cta} href="#book" />
 
         {/* ───────── BANDA CINÉTICA — el recorrido, a escala de cartel ─────────
              Se mueve con el scroll, no sola: nada se anima si nadie hace scroll. */}
@@ -679,7 +678,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                     {t.audit.dur}
                   </span>
                 </p>
-                <Spots lang={lang} labels={t.book} />
               </div>
 
               {/* qué te llevas: la lista es la oferta */}

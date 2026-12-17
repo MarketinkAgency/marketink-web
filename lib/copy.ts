@@ -33,7 +33,7 @@ export const copy = {
     },
 
     /* Hero «hoja de flash»: una frase a escala de cartel, una línea de
-       apoyo y una prueba real en la primera pantalla (caso KAM). */
+       apoyo y una prueba real en la primera pantalla (caso Wilford). */
     hero: {
       kicker: "Agencia de marketing para tatuadores y estudios",
       /* Las palabras del gremio: consultas que se mueren en el DM. Humor negro
@@ -42,7 +42,7 @@ export const copy = {
       sub: "Traemos al cliente correcto con anuncios, lo filtramos por DM y le damos seguimiento hasta el depósito. Las consultas buenas dejan de quedarse enterradas.",
       cta1: "Auditoría gratis de 15 min",
       cta2: "Ver resultados reales",
-      proof: { n: "5 → 25+", t: "reservas al mes en 60 días · Made to Heal" },
+      proof: { n: "47 → 164", t: "conversaciones desde anuncios en 38 días · Wilford" },
     },
 
     /* La escena del cementerio: los DM de siempre, grabados en lápidas de
@@ -53,7 +53,7 @@ export const copy = {
       rip: "R.I.P.",
       line: "Cada una pudo ser",
       lineEm: "un depósito",
-      sub: "Consultas que llegaron, preguntaron y se enfriaron porque nadie les dio seguimiento. Aquí puede estar enterrada hasta la mitad de las reservas que hoy se te escapan.",
+      sub: "Consultas que llegaron, preguntaron y se enfriaron porque nadie les dio seguimiento. Aquí pueden estar enterradas muchas de las reservas que hoy se te escapan.",
     },
 
     metrics: {
@@ -86,7 +86,7 @@ export const copy = {
       items: [
         { n: "01", t: "Respuestas lentas", d: "Las consultas llegan mientras estás tatuando, diseñando o durmiendo. Cuando respondes, el cliente posiblemente ya está hablando con otros tres artistas. La primera respuesta bien calificada normalmente gana la consulta." },
         { n: "02", t: "Conversaciones que solo hablan de precio", d: "«¿Cuánto cuesta?» no te dice casi nada. Sin conocer el estilo, la zona, el tamaño, las referencias, la ciudad, el presupuesto y la fecha, no estás teniendo una conversación de reserva. Solamente estás respondiendo precios." },
-        { n: "03", t: "Cero seguimiento", d: "Hasta la mitad de las reservas que pierdes hoy podrían estar dentro de conversaciones que simplemente se enfriaron. Preguntaron. Respondiste. Nadie hizo seguimiento. Otro tatuador recibió el depósito." },
+        { n: "03", t: "Cero seguimiento", d: "Muchas de las reservas que pierdes hoy podrían estar dentro de conversaciones que simplemente se enfriaron. Preguntaron. Respondiste. Nadie hizo seguimiento. Otro tatuador recibió el depósito." },
         { n: "04", t: "Demanda inconsistente", d: "Las recomendaciones y el alcance orgánico pueden traer buenos clientes. Pero no te dan control. No puedes construir una agenda predecible dependiendo de la suerte." },
       ],
       swipe: "Desliza →",
@@ -143,7 +143,7 @@ export const copy = {
         { k: "Consulta agendada", d: "La conversación acaba en una hora concreta, no en «te escribo luego».", kind: "cal", ui: { d1: "Jue 5:00 pm", d2: "Vie 6:00 pm", ok: "Consulta reservada" } },
         { k: "Depósito", d: "El compromiso real. Sin esto, una cita es solo una intención.", kind: "dep", ui: { label: "Depósito recibido", v: "$150", n: "Proyecto confirmado" } },
       ],
-      follow: "Y lo que no cierra, entra en seguimiento. Ahí está la mitad de las reservas que hoy se pierden.",
+      follow: "Y lo que no cierra, entra en seguimiento. Ahí están muchas de las reservas que hoy se pierden.",
     },
     rupture: {
       a: "Tu portafolio consigue la atención.",
@@ -183,7 +183,7 @@ export const copy = {
         },
         {
           k: "Follow-up Engine",
-          d: "Las secuencias que recuperan las conversaciones que se enfriaron. Aquí está la mitad de tus reservas perdidas.",
+          d: "Las secuencias que recuperan las conversaciones que se enfriaron. Aquí están muchas de tus reservas perdidas.",
           t: ["Secuencias de seguimiento", "Reactivación de consultas frías", "Recuperación de no-shows"],
         },
         {
@@ -268,16 +268,21 @@ export const copy = {
           figNote: "Cifras de una campaña de 60 días dentro de ese año.",
         },
         {
-          k: "mth", name: "KAM", studio: "Made to Heal", city: "Salt Lake City", handle: "@madetohealtattoos",
-          url: "https://www.instagram.com/madetohealtattoos/",
-          img: "/img/casos/mth-feed.webp", avatar: "/img/casos/mth-avatar.webp",
-          span: "60 días",
-          big: "5 → 25+", unit: "reservas/mes", tail: "de forma constante",
-          before: "Cinco reservas al mes. Buen trabajo, sin sistema detrás.",
-          after: "Más de veinticinco al mes de forma constante, y walk-ins en otras ciudades.",
-          moves: ["Perfil consistente", "Cambio de formato de video", "Un video viral", "Flujo de reserva ordenado"],
-          figures: [],
-          figNote: "",
+          k: "wild", name: "Wilford", studio: "Wild Ink", city: "Salt Lake City", handle: "@wild_inktattoo",
+          url: "https://www.instagram.com/wild_inktattoo/",
+          img: "/img/casos/wild-feed.webp", avatar: "/img/casos/wild-avatar.webp",
+          span: "38 días",
+          big: "47 → 164", unit: "conversaciones", tail: "iniciadas desde sus anuncios: los 38 días antes de la campaña frente a los primeros 38 con ella",
+          before: "Pagaba por promocionar publicaciones. Cada conversación le costaba más y le escribía menos gente.",
+          after: "Una campaña de mensajes de verdad. El 2 de diciembre nos contó que tenía la agenda llena hasta mediados de enero.",
+          moves: ["Campaña de mensajes", "8 anuncios probados", "Biografía y destacadas rehechas", "Guiones para cotizar y pedir el depósito"],
+          figures: [
+            { k: "Costo por conversación", v: "−38\u00a0%" },
+            { k: "Personas alcanzadas por los anuncios", v: "+41\u00a0%" },
+            { k: "Clics por cada impresión", v: "3×" },
+            { k: "Seguidores en 30 días", v: "+258" },
+          ],
+          figNote: "Anuncios: datos de Meta, del 26 de octubre al 2 de diciembre de 2026 frente a los 38 días anteriores, con 2,2 veces la inversión. Seguidores: Instagram, del 2 de noviembre al 1 de diciembre. La agenda la cuenta el artista.",
         },
       ],
     },
@@ -375,24 +380,6 @@ export const copy = {
       fallback: "Agendar en calendly.com",
       ask: "El calendario es de Calendly, un servicio externo que usa sus propias cookies y recibe los datos que escribas. [Política de privacidad](/es/legal/privacidad)",
       show: "Ver el calendario",
-      intake: "Entrada de {mes}",
-      /* Singular aparte: «1 cupos disponibles» delata que el número es
-         una plantilla y no una cuenta real, justo en el sitio donde más
-         importa que parezca de verdad — porque lo es. */
-      remaining: "cupos disponibles",
-      remaining1: "cupo disponible",
-      filled: "ocupado",
-      open: "libre",
-      /* La entrada ya no cierra por calendario, cierra cuando se llenan
-         los cupos: el recuento no se reinicia el día 1, solo cuando se
-         ocupan todos. Por eso aquí no puede ir una cuenta atrás de días
-         del mes — sería una fecha límite que no existe, y la única parte
-         de esta página que no se puede comprobar. El mes del rótulo sí
-         avanza solo, porque sale del reloj de quien mira. */
-      days: "Cierra al llenarse.",
-      days1: "Cierra al llenarse.",
-      closedT: "Entrada cerrada",
-      closedS: "Escríbenos y entras a la lista de espera.",
     },
     final: {
       title: "Tu próximo cliente podría estar ahora mismo dentro de tus mensajes.",
@@ -428,7 +415,7 @@ export const copy = {
       sub: "We find the right clients with ads, qualify them in your DMs, and follow up until the deposit's paid. Good inquiries stop getting buried.",
       cta1: "Get the free 15-min audit",
       cta2: "See real results",
-      proof: { n: "5 → 25+", t: "bookings a month in 60 days · Made to Heal" },
+      proof: { n: "47 → 164", t: "conversations from ads in 38 days · Wilford" },
     },
 
     grave: {
@@ -437,7 +424,7 @@ export const copy = {
       rip: "R.I.P.",
       line: "Every one could have been",
       lineEm: "a deposit",
-      sub: "Inquiries that came in, asked, and went cold because nobody followed up. Up to half of the bookings slipping away from you could be buried right here.",
+      sub: "Inquiries that came in, asked, and went cold because nobody followed up. Many of the bookings slipping away from you could be buried right here.",
     },
 
     metrics: {
@@ -469,7 +456,7 @@ export const copy = {
       items: [
         { n: "01", t: "Slow replies", d: "Tattoo inquiries arrive while you are tattooing, designing or sleeping. By the time you reply, the client may already be speaking with three other artists. The first qualified response often wins the consultation." },
         { n: "02", t: "Price-only conversations", d: "“How much?” tells you almost nothing. Without knowing the style, placement, size, references, city, budget and preferred date, you are not having a booking conversation. You are simply answering prices." },
-        { n: "03", t: "No follow-up", d: "Up to half of the bookings you are losing today may already exist inside conversations that went cold. They asked. You answered. Nobody followed up. Another artist collected the deposit." },
+        { n: "03", t: "No follow-up", d: "Many of the bookings you are losing today may already exist inside conversations that went cold. They asked. You answered. Nobody followed up. Another artist collected the deposit." },
         { n: "04", t: "Inconsistent demand", d: "Referrals and organic reach can bring great clients. But they do not give you control. You cannot build a predictable tattoo calendar around luck." },
       ],
       swipe: "Swipe →",
@@ -526,7 +513,7 @@ export const copy = {
         { k: "Consultation booked", d: "The conversation ends on a specific time, not on \"I\'ll message you later\".", kind: "cal", ui: { d1: "Thu 5:00 pm", d2: "Fri 6:00 pm", ok: "Consultation booked" } },
         { k: "Deposit", d: "The real commitment. Without it, an appointment is just an intention.", kind: "dep", ui: { label: "Deposit received", v: "$150", n: "Project confirmed" } },
       ],
-      follow: "And whatever doesn't close goes into follow-up. That's where half of today's lost bookings live.",
+      follow: "And whatever doesn't close goes into follow-up. That's where many of today's lost bookings live.",
     },
     rupture: {
       a: "Your portfolio gets the attention.",
@@ -563,7 +550,7 @@ export const copy = {
         },
         {
           k: "Follow-up Engine",
-          d: "The sequences that recover conversations that went cold. Half your lost bookings live here.",
+          d: "The sequences that recover conversations that went cold. Many of your lost bookings live here.",
           t: ["Follow-up sequences", "Cold inquiry reactivation", "No-show recovery"],
         },
         {
@@ -647,16 +634,21 @@ export const copy = {
           figNote: "Figures from one 60-day campaign inside that year.",
         },
         {
-          k: "mth", name: "KAM", studio: "Made to Heal", city: "Salt Lake City", handle: "@madetohealtattoos",
-          url: "https://www.instagram.com/madetohealtattoos/",
-          img: "/img/casos/mth-feed.webp", avatar: "/img/casos/mth-avatar.webp",
-          span: "60 days",
-          big: "5 → 25+", unit: "bookings/mo", tail: "consistently",
-          before: "Five bookings a month. Great work, no system behind it.",
-          after: "Twenty-five plus a month, consistently, and walk-ins in other cities.",
-          moves: ["Consistent profile", "Video format overhaul", "One viral video", "Clean booking flow"],
-          figures: [],
-          figNote: "",
+          k: "wild", name: "Wilford", studio: "Wild Ink", city: "Salt Lake City", handle: "@wild_inktattoo",
+          url: "https://www.instagram.com/wild_inktattoo/",
+          img: "/img/casos/wild-feed.webp", avatar: "/img/casos/wild-avatar.webp",
+          span: "38 days",
+          big: "47 → 164", unit: "conversations", tail: "started from ads: the 38 days before the campaign vs. the first 38 with it",
+          before: "Paying to boost posts. Every conversation cost more, and fewer people wrote.",
+          after: "A real message campaign. On December 2 Wilford told us the calendar was full through mid-January.",
+          moves: ["Message campaign", "8 ads tested", "Bio and highlights rebuilt", "Scripts to quote and ask for the deposit"],
+          figures: [
+            { k: "Cost per conversation", v: "−38%" },
+            { k: "People reached by the ads", v: "+41%" },
+            { k: "Clicks per impression", v: "3×" },
+            { k: "Followers in 30 days", v: "+258" },
+          ],
+          figNote: "Ads: Meta data, October 26 to December 2, 2026 vs. the previous 38 days, with 2.2 times the ad spend. Followers: Instagram, November 2 to December 1. The calendar is as told by the artist.",
         },
       ],
     },
@@ -754,15 +746,6 @@ export const copy = {
       fallback: "Book on calendly.com",
       ask: "The calendar is run by Calendly, an outside service that uses its own cookies and receives the details you enter. [Privacy policy](/en/legal/privacidad)",
       show: "Show the calendar",
-      intake: "{month} intake",
-      remaining: "spots remaining",
-      remaining1: "spot remaining",
-      filled: "filled",
-      open: "open",
-      days: "Closes when it fills.",
-      days1: "Closes when it fills.",
-      closedT: "Intake closed",
-      closedS: "Message us and we'll add you to the waiting list.",
     },
     final: {
       title: "Your next tattoo client may already be inside your DMs.",

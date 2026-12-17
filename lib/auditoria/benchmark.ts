@@ -129,11 +129,11 @@ export const ROLES: { k: string; d: string }[] = [
 /**
  * El plan y lo que logran nuestros artistas. Lo indicó el dueño el 30-11-2026:
  * el plan cuesta 720 USD al mes (NO se escribe en la página: solo se usa para
- * decir «menos de N de tus tatuajes») y los artistas de MarketINK reservan en
- * promedio 25–30 citas al mes con el sistema funcionando.
+ * decir «menos de N de tus tatuajes») y, según el SOP (16-12-2026), los
+ * mejores artistas de MarketINK cierran de 20 a 25 citas al mes.
  */
 export const PLAN_MENSUAL = 720;
-export const CITAS_PROMEDIO = { min: 25, max: 30 };
+export const CITAS_MES = { min: 20, max: 25 };
 /** Arreglos que se regalan; el resto se ve borroso y lleva a «Start the plan». */
 export const REGALOS_ABIERTOS = 2;
 

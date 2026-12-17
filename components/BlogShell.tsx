@@ -43,7 +43,7 @@ export default function BlogShell({ lang, children }: { lang: Lang; children: Re
       <Glow />
       <Analytics />
       <Consent lang={lang} t={c.consent} />
-      <StickyCta href={site.call} label={c.nav.cta} lang={lang} spotsLabels={c.book} />
+      <StickyCta href={site.call} label={c.nav.cta} />
 
       <div className="relative z-10">
         <Nav

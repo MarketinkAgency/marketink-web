@@ -5,7 +5,7 @@ import { entity, legalNav, payNote } from "@/lib/legal";
 import {
   BENCHMARK,
   BOOST_VS,
-  CITAS_PROMEDIO,
+  CITAS_MES,
   ESTADOS,
   FIX_FINAL,
   PLAN_MENSUAL,
@@ -18,7 +18,6 @@ import {
 } from "@/lib/auditoria/benchmark";
 import Retorno from "./Retorno";
 import AuditExpiry from "@/components/AuditExpiry";
-import CuposChip from "@/components/CuposChip";
 import CopyText from "@/components/CopyText";
 import Rich from "@/components/Rich";
 import "./auditoria.css";
@@ -36,7 +35,7 @@ import "./auditoria.css";
  *     el estándar, el marcador, los 7 puntos y su trabajo (negro)
  *   PARTE 2 · What's possible (hueso)
  *     el motor: anuncios de verdad vs. el botón Boost, lo que hizo el dinero
- *     en un caso real, 25–30 citas al mes, el testimonio de Vanessa, y
+ *     en un caso real, 20–25 citas al mes, el testimonio de Vanessa, y
  *     «Why start now» con la calculadora y lo que cuesta cada semana
  *   PARTE 3 · Your plan (negro)
  *     arreglos: 2 abiertos, el resto bloqueado y el 6 (el sistema) destacado;
@@ -142,7 +141,6 @@ export default function Auditoria({ a }: { a: Datos }) {
         <ul className="mt-8 flex flex-wrap gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.14em]">
           <li className="rounded-full px-4 py-2 text-bone ring-1 ring-white/[0.14]">Prepared by hand for you</li>
           <li className="rounded-full px-4 py-2 text-blood ring-1 ring-blood/50">Expires {fechaExp}</li>
-          <CuposChip label="spots left this month" label1="spot left this month" />
         </ul>
 
         <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[18px] bg-white/[0.08] lg:grid-cols-4">
@@ -355,17 +353,17 @@ export default function Auditoria({ a }: { a: Datos }) {
                 {inversion.v} in ads turned into {embudo[embudo.length - 1].n} in booked value: {retorno.n} what was spent.
               </p>
             </div>
-            {/* en lo que se convierte: el promedio de nuestros artistas */}
+            {/* en lo que se convierte: lo que cierran nuestros mejores artistas */}
             <div className="sheet-cell">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-faint">What it turns into</p>
               <p className="flash-type mt-4 text-[clamp(64px,8vw,110px)] leading-[0.9] text-blood">
-                {CITAS_PROMEDIO.min}–{CITAS_PROMEDIO.max}
+                {CITAS_MES.min}–{CITAS_MES.max}
               </p>
               <p className="mt-3 text-[18px] font-semibold leading-snug text-bone">
-                booked appointments a month: what our artists average once the system is running.
+                booked appointments a month: what our best artists close with the system running.
               </p>
               <p className="mt-5 border-l-2 border-blood pl-4 text-[14.5px] leading-relaxed text-muted">
-                {casos.items[1].name}, {casos.items[1].studio}: {casos.items[1].big} {casos.items[1].unit} in {casos.items[1].span}.
+                {casos.items[1].name}, {casos.items[1].studio}: {casos.items[1].big} {casos.items[1].unit} {casos.items[1].tail}.
               </p>
             </div>
           </div>
@@ -385,12 +383,12 @@ export default function Auditoria({ a }: { a: Datos }) {
           <div className="mt-20">
             <Tag>Why start now</Tag>
             <h2 className="flash-type max-w-[20ch] text-[clamp(32px,5vw,64px)] leading-[1.04]">
-              What {CITAS_PROMEDIO.min} bookings a month is worth at your price.
+              What {CITAS_MES.min} bookings a month is worth at your price.
             </h2>
             <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
               <Retorno
                 precio={a.motor.precio}
-                citas={CITAS_PROMEDIO.min}
+                citas={CITAS_MES.min}
                 plan={PLAN_MENSUAL * (a.motor.moneda?.porUsd ?? 1)}
                 simbolo={a.motor.moneda?.simbolo}
                 aviso={`Illustrative, with your own numbers. Results from real clients vary by city, style, pricing, portfolio and availability; they're not typical or guaranteed.${a.motor.moneda ? ` ${a.motor.moneda.nota}` : ""}`}
@@ -413,7 +411,6 @@ export default function Auditoria({ a }: { a: Datos }) {
                   <a href={pagar} className="inline-flex items-center justify-center bg-blood px-8 py-4 text-[13px] font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#ff1f17]">
                     Start the plan →
                   </a>
-                  <CuposChip label="spots left this month" label1="spot left this month" />
                 </div>
                 {plan.url && (
                   <p className="mt-5 max-w-[60ch] text-[13px] leading-relaxed text-muted">

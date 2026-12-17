@@ -10,14 +10,6 @@ Deja aquí las imágenes con **estos nombres exactos**. En cuanto estén, las co
 | `lvl-perfil.webp` | Captura de su feed de Instagram, tal cual se ve hoy | 1080 × 1350 | WebP o JPG |
 | `lvl-trabajo.webp` | Su mejor tatuaje, el que más represente su estilo | 1400 × 1400 (cuadrado) | WebP o JPG |
 
-## Made to Heal — KAM
-
-| Archivo | Qué es | Tamaño | Formato |
-|---|---|---|---|
-| `mth-artista.webp` | Retrato de KAM trabajando | 1400 × 1750 (vertical 4:5) | WebP o JPG |
-| `mth-perfil.webp` | Captura de su feed de Instagram | 1080 × 1350 | WebP o JPG |
-| `mth-trabajo.webp` | Su mejor tatuaje | 1400 × 1400 (cuadrado) | WebP o JPG |
-
 ---
 
 ## Cómo deben verse
@@ -35,4 +27,4 @@ Deja aquí las imágenes con **estos nombres exactos**. En cuanto estén, las co
 2. Que se publiquen sus cifras.
 3. Que se enlace su Instagram.
 
-Con Vanessa ya lo teníamos. Con KAM hay que confirmarlo. Publicar el resultado de alguien sin su permiso es el tipo de cosa que rompe una relación buena.
+Publicar el resultado de alguien sin su permiso es el tipo de cosa que rompe una relación buena.

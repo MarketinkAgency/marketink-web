@@ -3,13 +3,13 @@
 import { useState, type CSSProperties } from "react";
 
 /**
- * «Lo que valen 25 citas al mes a tu precio» y cuánto de eso es el plan.
+ * «Lo que valen 20 citas al mes a tu precio» y cuánto de eso es el plan.
  *
  * Los números los pone el artista (su precio y sus citas al mes); la única
  * cifra nuestra es el costo del plan, que NO se escribe en la página: se
- * muestra como «menos de N de tus tatuajes» y como porcentaje. Las 25 citas
- * de partida son el promedio que el dueño indicó para los artistas de
- * MarketINK (25–30 al mes con el sistema funcionando).
+ * muestra como «menos de N de tus tatuajes» y como porcentaje. Las 20 citas
+ * de partida salen del SOP: los mejores artistas de MarketINK cierran de 20 a
+ * 25 al mes con el sistema funcionando.
  */
 const PRECIO = { min: 150, max: 3000, step: 50 };
 const CITAS = { min: 4, max: 40, step: 1 };

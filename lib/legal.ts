@@ -407,7 +407,7 @@ const ES: Record<LegalSlug, Doc> = {
         h: "Marcas y contenidos",
         p: [
           "Las marcas, nombres comerciales y contenidos de terceros que aparezcan en este sitio pertenecen a sus respectivos titulares.",
-          "Las imágenes de tatuajes se publican con permiso de sus autores. No se identifica al artista a petición suya.",
+          "Las imágenes de tatuajes se publican con permiso de sus autores. Solo se nombra a los artistas que lo han autorizado.",
           "MarketINK no está afiliada, patrocinada ni respaldada por Meta Platforms, Google, Stripe ni ninguna otra plataforma mencionada.",
         ],
       },
@@ -797,7 +797,7 @@ const EN: Record<LegalSlug, Doc> = {
         h: "Trademarks and content",
         p: [
           "Third-party trademarks, trade names and content appearing on this site belong to their respective owners.",
-          "Tattoo images are published with the permission of their artists. Artists are not identified at their request.",
+          "Tattoo images are published with the permission of their artists. Only artists who have authorized it are named.",
           "MarketINK is not affiliated with, sponsored by or endorsed by Meta Platforms, Google, Stripe or any other platform mentioned.",
         ],
       },

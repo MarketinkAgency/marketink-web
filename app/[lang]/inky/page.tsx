@@ -120,7 +120,7 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
     publisher: { "@type": "Organization", name: "MarketINK", url: SITE_URL },
     offers: [
       { "@type": "Offer", price: "99", priceCurrency: "USD", description: lang === "es" ? "Mensual" : "Monthly" },
-      { "@type": "Offer", price: "299000", priceCurrency: "COP", description: lang === "es" ? "Mensual, Latinoamérica" : "Monthly, Latin America" },
+      { "@type": "Offer", price: "359000", priceCurrency: "COP", description: lang === "es" ? "Mensual, Latinoamérica" : "Monthly, Latin America" },
     ],
   };
 
@@ -137,7 +137,7 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
       <Glow />
       <Analytics />
       <Consent lang={lang} t={c.consent} />
-      <StickyCta href={inkyLinks.connect} label={t.hero.cta} lang={lang} />
+      <StickyCta href={inkyLinks.connect} label={t.hero.cta} />
 
       <div className="relative z-10">
         <Nav
@@ -291,7 +291,7 @@ export default async function InkyPage({ params }: { params: Promise<{ lang: str
           </section>
         )}
 
-        <Banda line={t.band} cta={t.hero.cta} href={inkyLinks.connect} lang={lang} />
+        <Banda line={t.band} cta={t.hero.cta} href={inkyLinks.connect} />
 
         {/* ───────── 04 · PRECIOS (hoja hueso) ───────── */}
         <section id="precios" className="sheet scroll-mt-24 py-24 sm:py-32">
